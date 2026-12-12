@@ -193,6 +193,9 @@ export default function TalentDirectoryPage() {
           />
           Available now (&gt;0%)
         </label>
+        <span className="text-xs font-medium text-slate-500">
+          Showing {filtered.length} of {employees.length}
+        </span>
       </div>
 
       {/* Employee Cards */}

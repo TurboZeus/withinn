@@ -114,7 +114,7 @@ export default function StaffingStudioPage() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => {
                 setProjectName("Demand forecasting dashboard");
@@ -140,6 +140,41 @@ export default function StaffingStudioPage() {
               className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
             >
               Load: Loyalty Relaunch (p002)
+            </button>
+            {projects.length > 2 && (
+              <select
+                aria-label="Load saved project"
+                defaultValue=""
+                onChange={(e) => {
+                  const selected = projects.find((p) => p.id === e.target.value);
+                  if (!selected) return;
+                  setProjectName(selected.name);
+                  setDescription(selected.description);
+                  runAnalysis({ projectId: selected.id });
+                }}
+                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700"
+              >
+                <option value="" disabled>
+                  More projects ({projects.length})...
+                </option>
+                {projects.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.id}: {p.name}
+                  </option>
+                ))}
+              </select>
+            )}
+            <button
+              onClick={async () => {
+                await fetch("/api/reset", { method: "POST" });
+                setProjectName("Demand forecasting dashboard");
+                setDescription(NIMBUS_PRESET);
+                runAnalysis({ projectId: "p001" });
+              }}
+              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-800"
+              title="Restore starter demo data and clear approvals"
+            >
+              Reset Demo
             </button>
           </div>
         </div>

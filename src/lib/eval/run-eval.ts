@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import {
   BenchmarkProjectCase,
   EvalMetricsReport,
@@ -9,21 +7,16 @@ import {
 } from "@/lib/types";
 import { buildEmployeeProfile, extractSkillsFromText } from "@/lib/engine/extractor";
 import { analyzeProjectStaffing, scoreCandidateForRole } from "@/lib/engine/matcher";
+import seedCvs from "../../../data/eval/labeled-cvs.json";
+import seedBenchmarks from "../../../data/eval/benchmark-projects.json";
+import seedEmployees from "../../../data/employees.json";
+import seedProjects from "../../../data/projects.json";
 
 export function runEvaluationSuite(): EvalMetricsReport {
-  const dataDir = path.join(process.cwd(), "data");
-  const cvs = JSON.parse(
-    fs.readFileSync(path.join(dataDir, "eval/labeled-cvs.json"), "utf-8")
-  ) as LabeledCVCase[];
-  const benchmarks = JSON.parse(
-    fs.readFileSync(path.join(dataDir, "eval/benchmark-projects.json"), "utf-8")
-  ) as BenchmarkProjectCase[];
-  const rawEmployees = JSON.parse(
-    fs.readFileSync(path.join(dataDir, "employees.json"), "utf-8")
-  ) as RawEmployee[];
-  const projects = JSON.parse(
-    fs.readFileSync(path.join(dataDir, "projects.json"), "utf-8")
-  ) as Project[];
+  const cvs = seedCvs as LabeledCVCase[];
+  const benchmarks = seedBenchmarks as BenchmarkProjectCase[];
+  const rawEmployees = seedEmployees as RawEmployee[];
+  const projects = seedProjects as Project[];
 
   const profiles = rawEmployees.map(buildEmployeeProfile);
 
