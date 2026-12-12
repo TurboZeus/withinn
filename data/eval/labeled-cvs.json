@@ -1,0 +1,62 @@
+[
+  {
+    "id": "cv01",
+    "title": "Finance Analyst",
+    "text": "Built the monthly cash-flow forecast in Python using ARIMA and Prophet; automated vendor reconciliation with pandas.",
+    "expectedSkills": ["Python", "Time-series forecasting", "Financial modelling"]
+  },
+  {
+    "id": "cv02",
+    "title": "Backend Engineer",
+    "text": "Built order ingestion service handling 2M events/day with Kafka and Spring Boot; set up nightly ETL jobs from PostgreSQL using Airflow.",
+    "expectedSkills": ["Java", "SQL", "ETL", "Airflow"]
+  },
+  {
+    "id": "cv03",
+    "title": "Customer Support Executive",
+    "text": "Redesigned help-centre pages in Figma; built a small ReactJS app for order status lookup. Google UX Design Certificate.",
+    "expectedSkills": ["Figma", "User research", "React"]
+  },
+  {
+    "id": "cv04",
+    "title": "Store Operations Manager",
+    "text": "Led festive-season stock planning for 12 stores for five years and piloted shelf-level replenishment rules and vendor negotiation.",
+    "expectedSkills": ["Inventory planning", "Retail operations", "Stakeholder management"]
+  },
+  {
+    "id": "cv05",
+    "title": "Frontend Developer",
+    "text": "Built customer-facing store locator in React.js, TypeScript, and Tailwind CSS.",
+    "expectedSkills": ["React", "TypeScript", "Tailwind"]
+  },
+  {
+    "id": "cv06",
+    "title": "Marketing Executive",
+    "text": "Built campaign performance dashboards in Looker Studio and wrote SQL behind them. Ran A/B tests on email subject lines.",
+    "expectedSkills": ["Data visualisation", "SQL", "A/B testing"]
+  },
+  {
+    "id": "cv07",
+    "title": "Data Analyst",
+    "text": "Owns weekly sales reporting pack in Power BI and SQL; built a store-clustering model with scikit-learn and Python.",
+    "expectedSkills": ["Data visualisation", "SQL", "Python", "Machine learning"]
+  },
+  {
+    "id": "cv08",
+    "title": "HR Executive",
+    "text": "Organised internal hackathon and managed project tracking in Jira. Certified Scrum Master and led onboarding.",
+    "expectedSkills": ["Agile delivery", "Stakeholder management"]
+  },
+  {
+    "id": "cv09",
+    "title": "Supply Chain Coordinator",
+    "text": "Automated safety stock alerts in Python and BigQuery SQL; managed store replenishment across 8 regions.",
+    "expectedSkills": ["Inventory planning", "Python", "SQL", "Retail operations"]
+  },
+  {
+    "id": "cv10",
+    "title": "Product Operations Associate",
+    "text": "Conducted usability testing and wireframing in Figma; ran split testing experiments and sprint coordination in Jira.",
+    "expectedSkills": ["User research", "Figma", "A/B testing", "Agile delivery"]
+  }
+]

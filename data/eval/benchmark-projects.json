@@ -1,0 +1,67 @@
+[
+  {
+    "id": "bm01",
+    "projectName": "Demand forecasting dashboard",
+    "description": "Forecasting specialist using Python and ARIMA/Prophet",
+    "role": {
+      "role": "Forecasting specialist",
+      "skills": ["Time-series forecasting", "Python"],
+      "level": "intermediate",
+      "allocation_percent": 40
+    },
+    "expectedTop3Ids": ["e001", "e007"],
+    "expectedHiddenTalentIds": ["e001"]
+  },
+  {
+    "id": "bm02",
+    "projectName": "Demand forecasting dashboard",
+    "description": "Web frontend developer with React and Data visualisation",
+    "role": {
+      "role": "Frontend developer",
+      "skills": ["React", "Data visualisation"],
+      "level": "intermediate",
+      "allocation_percent": 50
+    },
+    "expectedTop3Ids": ["e003", "e006"],
+    "expectedHiddenTalentIds": ["e003", "e006"]
+  },
+  {
+    "id": "bm03",
+    "projectName": "Demand forecasting dashboard",
+    "description": "Retail domain expert for stock planning and replenishment",
+    "role": {
+      "role": "Retail domain expert",
+      "skills": ["Inventory planning", "Retail operations"],
+      "level": "advanced",
+      "allocation_percent": 20
+    },
+    "expectedTop3Ids": ["e004"],
+    "expectedHiddenTalentIds": []
+  },
+  {
+    "id": "bm04",
+    "projectName": "Loyalty programme relaunch",
+    "description": "Campaign analyst with SQL and A/B testing",
+    "role": {
+      "role": "Campaign analyst",
+      "skills": ["A/B testing", "SQL"],
+      "level": "intermediate",
+      "allocation_percent": 40
+    },
+    "expectedTop3Ids": ["e006"],
+    "expectedHiddenTalentIds": ["e006"]
+  },
+  {
+    "id": "bm05",
+    "projectName": "Loyalty programme relaunch",
+    "description": "Project coordinator with Agile delivery and stakeholder management",
+    "role": {
+      "role": "Project coordinator",
+      "skills": ["Agile delivery", "Stakeholder management"],
+      "level": "intermediate",
+      "allocation_percent": 30
+    },
+    "expectedTop3Ids": ["e008", "e004"],
+    "expectedHiddenTalentIds": ["e008"]
+  }
+]
