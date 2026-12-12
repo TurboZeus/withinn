@@ -84,19 +84,35 @@ export default function TalentDirectoryPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <span className="font-mono-tech text-[11px] uppercase tracking-wider text-zinc-500">
+            hr / l&amp;d directory
+          </span>
+          <h1 className="text-2xl font-extrabold tracking-tight text-[#111111]">
             Talent Directory &amp; Evidence Explorer
           </h1>
-          <p className="text-sm text-slate-600">
-            Search skills using any alias (try <code className="rounded bg-slate-100 px-1">ReactJS</code>,{" "}
-            <code className="rounded bg-slate-100 px-1">ARIMA</code>, or{" "}
-            <code className="rounded bg-slate-100 px-1">PostgreSQL</code>). Project evidence is weighted higher than self-reports.
+          <p className="text-sm text-zinc-600">
+            Search skills using any alias (try{" "}
+            <code className="rounded bg-white border border-[#e5e3dc] px-1 font-mono-tech text-xs">
+              ReactJS
+            </code>
+            ,{" "}
+            <code className="rounded bg-white border border-[#e5e3dc] px-1 font-mono-tech text-xs">
+              ARIMA
+            </code>
+            , or{" "}
+            <code className="rounded bg-white border border-[#e5e3dc] px-1 font-mono-tech text-xs">
+              PostgreSQL
+            </code>
+            ). Project evidence weights{" "}
+            <span className="font-mono-tech font-semibold text-[#111111]">1.0x</span> vs
+            self-reports{" "}
+            <span className="font-mono-tech font-semibold text-[#111111]">0.45x</span>.
           </p>
         </div>
 
         <button
           onClick={() => setShowAdd(!showAdd)}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-[#111111] px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-600"
         >
           <PlusCircle className="h-4 w-4" />
           Parse New CV / Work Summary
@@ -106,7 +122,7 @@ export default function TalentDirectoryPage() {
       {showAdd && (
         <form
           onSubmit={handleAddEmployee}
-          className="rounded-2xl border border-indigo-200 bg-white p-5 shadow-sm space-y-4"
+          className="rounded-2xl border border-[#111111] bg-white p-5 space-y-4"
         >
           <h2 className="text-sm font-bold text-slate-900">
             Ingest Unstructured CV or Project History (Protected Attributes Automatically Redacted)

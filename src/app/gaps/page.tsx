@@ -21,16 +21,19 @@ export default function SkillGapsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">
+        <span className="font-mono-tech text-[11px] uppercase tracking-wider text-zinc-500">
+          leadership &amp; workforce planning
+        </span>
+        <h1 className="text-2xl font-extrabold tracking-tight text-[#111111]">
           Org Skill Gaps &amp; Train / Move / Hire Advisor
         </h1>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-zinc-600">
           Compares skills required across all planned projects against verified internal supply, surfacing adjacent upskilling paths and hiring cost avoided.
         </p>
       </div>
 
       {/* ROI & Business Model Calculator */}
-      <section className="rounded-2xl border border-indigo-200 bg-white p-6 shadow-sm">
+      <section className="rounded-2xl border border-[#e5e3dc] bg-white p-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">

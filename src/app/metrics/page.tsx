@@ -32,11 +32,14 @@ export default function MetricsAndGuardrailsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">
+        <span className="font-mono-tech text-[11px] uppercase tracking-wider text-zinc-500">
+          live benchmark &amp; responsible ai
+        </span>
+        <h1 className="text-2xl font-extrabold tracking-tight text-[#111111]">
           Measured Metrics, Guardrails &amp; System Transparency
         </h1>
-        <p className="text-sm text-slate-600">
-          Computed live from <code className="rounded bg-slate-100 px-1">data/eval/</code> without hardcoded numbers, alongside responsible-data guardrails and an honest Real vs. Mocked breakdown.
+        <p className="text-sm text-zinc-600">
+          Computed live from <code className="rounded border border-[#e5e3dc] bg-white px-1 font-mono-tech text-xs">data/eval/</code> without hardcoded numbers, alongside responsible-data guardrails and an honest Real vs. Mocked breakdown.
         </p>
       </div>
 

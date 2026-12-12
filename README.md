@@ -1,4 +1,4 @@
-# TalentLens — Human Capital Exchange
+# Within — Human Capital Exchange
 
 **Track:** Human Capital Exchange (Track 2)  
 **Team:** Redteam  
@@ -6,14 +6,15 @@
 
 ## What it does
 
-TalentLens is an evidence-backed internal skills intelligence and talent mobility platform for **Nimbus Retail**. Given a plain-language project brief, it extracts required roles and skills, uncovers hidden internal talent from shipped project history and certifications (even when job titles don't mention the skill), filters by real availability, and recommends **Staff / Move / Train / Hire** with transparent reasoning and human-in-the-loop approval.
+**Within** (*"The talent you're hiring for is already within"*) is an evidence-backed internal skills intelligence and talent mobility platform for **Nimbus Retail**. Given a plain-language project brief, it extracts required roles and skills, uncovers hidden internal talent from shipped project history and certifications (even when job titles don't mention the skill), filters by real availability, and recommends **Staff / Move / Train / Hire** with transparent reasoning and human-in-the-loop approval.
 
 ## Demo
 
 - **Live production URL:** https://redteam-pi.vercel.app
 - **Live local URL:** `http://localhost:3000`
 - **Persona routes:**
-  - `/` — Project Staffing Studio (1-click Nimbus Retail *Demand forecasting dashboard* scenario)
+  - `/` — Editorial Landing Page & Live Benchmark Snapshot
+  - `/studio` — Project Staffing Studio (1-click Nimbus Retail *Demand forecasting dashboard* scenario)
   - `/talent` — Talent Directory & Unstructured CV Parser
   - `/gaps` — Company Skill Gaps, Learning Paths & ROI Calculator
   - `/my-passport` — Employee Self-Service Skill Passport & Project Interest Portal

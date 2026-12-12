@@ -1,537 +1,350 @@
-"use client";
-
-import { useEffect, useState } from "react";
+import Link from "next/link";
 import {
-  Sparkles,
+  ArrowRight,
+  ArrowUpRight,
   CheckCircle2,
-  AlertTriangle,
+  ShieldCheck,
+  Sparkles,
   UserX,
-  ArrowRightLeft,
-  GraduationCap,
-  BriefcaseBusiness,
-  ChevronDown,
-  ChevronUp,
-  ThumbsUp,
-  Clock,
-  FileText,
+  Users,
+  BarChart3,
+  UserCheck,
+  Terminal,
 } from "lucide-react";
-import {
-  CandidateMatch,
-  HumanApprovalRecord,
-  Project,
-  ProjectStaffingAnalysis,
-} from "@/lib/types";
+import { runEvaluationSuite } from "@/lib/eval/run-eval";
+import { getEmployeeProfiles, readProjects } from "@/lib/store";
+import { analyzeProjectStaffing } from "@/lib/engine/matcher";
 
-const NIMBUS_PRESET =
-  "Build a dashboard that forecasts weekly demand per store and product category. Needs a data pipeline from the POS system, a forecasting model, a web frontend, and someone who knows how retail stock planning works.";
-
-const LOYALTY_PRESET =
-  "Relaunch the loyalty programme with a new tier structure, an email campaign, a UX redesign, and a measurement plan.";
-
-export default function StaffingStudioPage() {
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [projectName, setProjectName] = useState("Demand forecasting dashboard");
-  const [description, setDescription] = useState(NIMBUS_PRESET);
-  const [analysis, setAnalysis] = useState<ProjectStaffingAnalysis | null>(null);
-  const [approvals, setApprovals] = useState<HumanApprovalRecord[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [expandedRole, setExpandedRole] = useState<string | null>(null);
-
-  async function runAnalysis(payload: {
-    projectId?: string;
-    description?: string;
-    name?: string;
-  }) {
-    setLoading(true);
-    try {
-      const res = await fetch("/api/staffing", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      setAnalysis(data.analysis);
-      setApprovals(data.approvals ?? []);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  useEffect(() => {
-    fetch("/api/projects")
-      .then((r) => r.json())
-      .then((d) => {
-        const list: Project[] = d.projects ?? [];
-        setProjects(list);
-        if (list.length > 0) {
-          runAnalysis({ projectId: list[0].id });
-        }
-      });
-  }, []);
-
-  async function handleApprove(
-    candidate: CandidateMatch,
-    decision: "approved" | "deferred"
-  ) {
-    if (!analysis) return;
-    const res = await fetch("/api/approvals", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        projectId: analysis.project.id,
-        roleName: candidate.roleName,
-        employeeId: candidate.employeeId,
-        employeeName: candidate.name,
-        decision,
-        approvedBy: "Project Lead (Nimbus Retail)",
-      }),
-    });
-    const data = await res.json();
-    setApprovals(data.approvals ?? []);
-  }
-
-  function getApprovalForRole(roleName: string) {
-    return approvals.find((a) => a.roleName === roleName);
-  }
+export default function LandingPage() {
+  const evalReport = runEvaluationSuite();
+  const profiles = getEmployeeProfiles();
+  const projects = readProjects();
+  const p001 = projects.find((p) => p.id === "p001") ?? projects[0];
+  const nimbusAnalysis = p001 ? analyzeProjectStaffing(p001, profiles) : null;
 
   return (
-    <div className="space-y-6">
-      {/* Intake Hero */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 border border-emerald-200">
-              <Sparkles className="h-3.5 w-3.5" />
-              Live Demo Scenario · Nimbus Retail (60-person company)
+    <div className="space-y-10 pb-12">
+      {/* Hero Section: Awwwards Editorial + skills.sh Directory Precision */}
+      <section className="relative overflow-hidden rounded-3xl border border-[#e5e3dc] bg-white bg-hairline-grid p-6 sm:p-10">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="space-y-5 lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#e5e3dc] bg-[#f7f6f2] px-3 py-1 font-mono-tech text-[11px] uppercase tracking-wider text-zinc-700">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              hacknova 2026 · track 02 · human capital exchange
             </div>
-            <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
-              Project Staffing &amp; Hidden Talent Studio
+
+            <h1 className="text-4xl font-extrabold tracking-tight text-[#111111] sm:text-5xl lg:text-[3.4rem] lg:leading-[1.06]">
+              The talent you&apos;re hiring for is{" "}
+              <span className="font-serif-editorial font-normal italic text-blue-600">
+                already within.
+              </span>
             </h1>
-            <p className="mt-1 text-sm text-slate-600">
-              Describe a project in plain language. TalentLens extracts required
-              skills, uncovers hidden internal talent backed by project evidence,
-              checks real availability, and recommends Train / Move / Hire.
+
+            <p className="max-w-xl text-base leading-relaxed text-zinc-600">
+              Job titles freeze on day one. <strong className="text-[#111111]">Within</strong>{" "}
+              extracts verifiable skills from shipped projects and certificates, filters
+              out overbooked staff, surfaces hidden internal talent, and quantifies{" "}
+              <span className="font-mono-tech text-sm text-[#111111]">
+                Train vs. Move vs. Hire
+              </span>{" "}
+              before you open a single contractor req.
             </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link
+                href="/studio"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#111111] px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-600"
+              >
+                Launch Staffing Studio
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/talent"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#e5e3dc] bg-white px-5 py-3 text-sm font-semibold text-[#111111] transition hover:border-[#111111]"
+              >
+                Explore {profiles.length}-Person Directory
+                <ArrowUpRight className="h-4 w-4 text-zinc-500" />
+              </Link>
+              <Link
+                href="/metrics"
+                className="inline-flex items-center gap-1.5 px-3 py-2 font-mono-tech text-xs font-medium text-zinc-600 hover:text-[#111111]"
+              >
+                Live Audit &amp; Guardrails →
+              </Link>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              onClick={() => {
-                setProjectName("Demand forecasting dashboard");
-                setDescription(NIMBUS_PRESET);
-                const p001 = projects.find((p) => p.id === "p001");
-                runAnalysis(
-                  p001 ? { projectId: p001.id } : { name: "Demand forecasting dashboard", description: NIMBUS_PRESET }
-                );
-              }}
-              className="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100"
-            >
-              1-Click: Nimbus Forecasting (p001)
-            </button>
-            <button
-              onClick={() => {
-                setProjectName("Loyalty programme relaunch");
-                setDescription(LOYALTY_PRESET);
-                const p002 = projects.find((p) => p.id === "p002");
-                runAnalysis(
-                  p002 ? { projectId: p002.id } : { name: "Loyalty programme relaunch", description: LOYALTY_PRESET }
-                );
-              }}
-              className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100"
-            >
-              Load: Loyalty Relaunch (p002)
-            </button>
-            {projects.length > 2 && (
-              <select
-                aria-label="Load saved project"
-                defaultValue=""
-                onChange={(e) => {
-                  const selected = projects.find((p) => p.id === e.target.value);
-                  if (!selected) return;
-                  setProjectName(selected.name);
-                  setDescription(selected.description);
-                  runAnalysis({ projectId: selected.id });
-                }}
-                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700"
-              >
-                <option value="" disabled>
-                  More projects ({projects.length})...
-                </option>
-                {projects.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.id}: {p.name}
-                  </option>
-                ))}
-              </select>
-            )}
-            <button
-              onClick={async () => {
-                await fetch("/api/reset", { method: "POST" });
-                setProjectName("Demand forecasting dashboard");
-                setDescription(NIMBUS_PRESET);
-                runAnalysis({ projectId: "p001" });
-              }}
-              className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-500 hover:bg-slate-50 hover:text-slate-800"
-              title="Restore starter demo data and clear approvals"
-            >
-              Reset Demo
-            </button>
-          </div>
-        </div>
+          {/* Right: skills.sh-inspired Live Evidence Inspector Preview */}
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl border border-[#111111] bg-[#111111] p-5 text-zinc-100">
+              <div className="flex items-center justify-between border-b border-zinc-800 pb-3">
+                <div className="flex items-center gap-2 font-mono-tech text-xs text-zinc-400">
+                  <Terminal className="h-3.5 w-3.5 text-emerald-400" />
+                  within / nimbus-retail / p001
+                </div>
+                <span className="rounded bg-emerald-500/15 px-2 py-0.5 font-mono-tech text-[10px] font-semibold text-emerald-400">
+                  LIVE ENGINE
+                </span>
+              </div>
 
-        <div className="mt-4 grid gap-3 md:grid-cols-4">
-          <div className="md:col-span-1">
-            <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Project Name
-            </label>
-            <input
-              value={projectName}
-              onChange={(e) => setProjectName(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
-            />
-          </div>
-          <div className="md:col-span-3">
-            <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Plain-Language Project Brief
-            </label>
-            <div className="mt-1 flex flex-col gap-2 sm:flex-row">
-              <textarea
-                rows={2}
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
-                placeholder="Describe what you need to build..."
-              />
-              <button
-                onClick={() => runAnalysis({ name: projectName, description })}
-                disabled={loading}
-                className="shrink-0 rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 disabled:opacity-50"
-              >
-                {loading ? "Analyzing..." : "Extract & Match"}
-              </button>
+              <div className="mt-4 space-y-3 font-mono-tech text-xs">
+                <div className="rounded-xl border border-zinc-800 bg-zinc-900/80 p-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-zinc-400">ROLE: Forecasting specialist</span>
+                    <span className="text-emerald-400">92/100</span>
+                  </div>
+                  <div className="mt-1.5 flex items-center gap-2 text-sm font-semibold text-white">
+                    <span>Employee A</span>
+                    <span className="rounded bg-violet-500/20 px-1.5 py-0.5 text-[10px] text-violet-300">
+                      HIDDEN TALENT
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">
+                    Title: Finance Analyst · Avail: 40% · Proof:{" "}
+                    <span className="text-zinc-200">
+                      &ldquo;Built cash-flow forecast in Python using ARIMA and Prophet&rdquo;
+                    </span>
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-zinc-800 bg-zinc-900/80 p-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-zinc-400">ROLE: Frontend developer</span>
+                    <span className="text-emerald-400">STAFF e003</span>
+                  </div>
+                  <div className="mt-1 flex items-center justify-between text-[11px]">
+                    <span className="text-zinc-200">
+                      Employee C (Support Exec · 60% avail · React + Figma)
+                    </span>
+                  </div>
+                  <div className="mt-2 flex items-center gap-1.5 rounded bg-rose-500/15 px-2 py-1 text-[10px] text-rose-300">
+                    <UserX className="h-3 w-3 shrink-0" />
+                    Skipped Employee E (Frontend Dev · 0% avail)
+                  </div>
+                </div>
+
+                {nimbusAnalysis && (
+                  <div className="flex items-center justify-between border-t border-zinc-800 pt-3 text-[11px]">
+                    <span className="text-zinc-400">
+                      Internal Fill: {nimbusAnalysis.summary.internalFillRatePercent}% · Hidden:{" "}
+                      {nimbusAnalysis.summary.hiddenTalentsDiscovered}
+                    </span>
+                    <span className="font-semibold text-emerald-400">
+                      Est. Saved ₹
+                      {(nimbusAnalysis.summary.estimatedSavingsInr / 100000).toFixed(2)}L
+                    </span>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {analysis && (
-        <>
-          {/* Summary KPI Strip */}
-          <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-              <p className="text-xs font-medium text-slate-500">Internal Fill Potential</p>
-              <p className="mt-1 text-2xl font-bold text-indigo-600">
-                {analysis.summary.internalFillRatePercent}%
-              </p>
-              <p className="mt-0.5 text-xs text-slate-500">
-                {analysis.summary.filledInternally} ready now ·{" "}
-                {analysis.summary.partialOrTrainable} move/train
-              </p>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-              <p className="text-xs font-medium text-slate-500">Hidden Talent Found</p>
-              <p className="mt-1 text-2xl font-bold text-emerald-600">
-                {analysis.summary.hiddenTalentsDiscovered}
-              </p>
-              <p className="mt-0.5 text-xs text-slate-500">
-                Outside job-title keywords
-              </p>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-              <p className="text-xs font-medium text-slate-500">Ready Internal Roles</p>
-              <p className="mt-1 text-2xl font-bold text-slate-900">
-                {analysis.summary.filledInternally} / {analysis.summary.totalRoles}
-              </p>
-              <p className="mt-0.5 text-xs text-slate-500">Meets skill + capacity</p>
-            </div>
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-              <p className="text-xs font-medium text-slate-500">External Hires Needed</p>
-              <p className="mt-1 text-2xl font-bold text-amber-600">
-                {analysis.summary.externalHiresNeeded}
-              </p>
-              <p className="mt-0.5 text-xs text-slate-500">
-                Down from 2 planned contractors
-              </p>
-            </div>
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 shadow-sm">
-              <p className="text-xs font-medium text-emerald-800">Est. Contractor Savings</p>
-              <p className="mt-1 text-2xl font-bold text-emerald-700">
-                ₹{(analysis.summary.estimatedSavingsInr / 100000).toFixed(2)}L
-              </p>
-              <p className="mt-0.5 text-xs text-emerald-700">
-                vs. ₹3.5L/role external benchmark
-              </p>
-            </div>
-          </section>
+      {/* Live Measured Proof Strip (Real eval output, tabular monospace) */}
+      <section className="grid gap-px overflow-hidden rounded-2xl border border-[#e5e3dc] bg-[#e5e3dc] sm:grid-cols-2 lg:grid-cols-5">
+        <div className="bg-white p-5">
+          <div className="font-mono-tech text-[11px] uppercase tracking-wider text-zinc-500">
+            Extraction F1
+          </div>
+          <div className="mt-1 font-mono-tech text-3xl font-bold text-[#111111]">
+            {evalReport.extractionF1}%
+          </div>
+          <div className="mt-1 text-xs text-zinc-500">
+            {evalReport.extractionPrecision}% P · {evalReport.extractionRecall}% R ({evalReport.cvCount} CVs)
+          </div>
+        </div>
+        <div className="bg-white p-5">
+          <div className="font-mono-tech text-[11px] uppercase tracking-wider text-zinc-500">
+            Top-3 Match Quality
+          </div>
+          <div className="mt-1 font-mono-tech text-3xl font-bold text-emerald-600">
+            {evalReport.top3MatchAgreement}%
+          </div>
+          <div className="mt-1 text-xs text-zinc-500">
+            Across {evalReport.benchmarkProjectCount} benchmark roles
+          </div>
+        </div>
+        <div className="bg-white p-5">
+          <div className="font-mono-tech text-[11px] uppercase tracking-wider text-zinc-500">
+            Hidden Talent Rate
+          </div>
+          <div className="mt-1 font-mono-tech text-3xl font-bold text-violet-600">
+            {evalReport.hiddenTalentRate}%
+          </div>
+          <div className="mt-1 text-xs text-zinc-500">
+            Not implied by job title
+          </div>
+        </div>
+        <div className="bg-white p-5">
+          <div className="font-mono-tech text-[11px] uppercase tracking-wider text-zinc-500">
+            Internal Fill Rate
+          </div>
+          <div className="mt-1 font-mono-tech text-3xl font-bold text-blue-600">
+            {evalReport.internalFillRate}%
+          </div>
+          <div className="mt-1 text-xs text-zinc-500">
+            Ready now + move/train across {projects.length} projects
+          </div>
+        </div>
+        <div className="bg-white p-5">
+          <div className="font-mono-tech text-[11px] uppercase tracking-wider text-zinc-500">
+            Workforce Mapped
+          </div>
+          <div className="mt-1 font-mono-tech text-3xl font-bold text-[#111111]">
+            {profiles.length}
+          </div>
+          <div className="mt-1 text-xs text-zinc-500">
+            100% synthetic · zero surveillance
+          </div>
+        </div>
+      </section>
 
-          {/* Role-by-role cards */}
-          <section className="space-y-4">
+      {/* Editorial Bento Grid: 4 Personas + Core Differentiators */}
+      <section className="space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <span className="font-mono-tech text-xs uppercase tracking-wider text-zinc-500">
+              architecture &amp; personas
+            </span>
+            <h2 className="mt-1 text-2xl font-bold tracking-tight text-[#111111]">
+              Built for all four stakeholders—not just an HR search box.
+            </h2>
+          </div>
+          <Link
+            href="/studio"
+            className="font-mono-tech text-xs font-semibold text-blue-600 hover:underline"
+          >
+            Try live workflow →
+          </Link>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-12">
+          {/* Bento 1 (7 cols) */}
+          <Link
+            href="/studio"
+            className="group rounded-2xl border border-[#e5e3dc] bg-white p-6 transition hover:border-[#111111] md:col-span-7"
+          >
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-slate-900">
-                Extracted Roles &amp; Explainable Recommendations
-              </h2>
-              <span className="text-xs text-slate-500">
-                Human-in-the-loop: system recommends, lead approves every assignment
+              <span className="rounded-md bg-blue-50 px-2.5 py-1 font-mono-tech text-[11px] font-semibold text-blue-700">
+                01 · PROJECT LEAD
+              </span>
+              <ArrowUpRight className="h-4 w-4 text-zinc-400 transition group-hover:text-[#111111]" />
+            </div>
+            <h3 className="mt-4 text-xl font-bold text-[#111111]">
+              Plain-Language Brief → Whole-Squad Builder
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+              Paste a project brief in English. Within extracts roles, normalizes aliases
+              (<code className="font-mono-tech text-xs bg-zinc-100 px-1 rounded">ReactJS → React</code>),
+              prevents double-booking across roles, and surfaces exact evidence excerpts for
+              human approval.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2 font-mono-tech text-[11px] text-zinc-600">
+              <span className="rounded border border-[#e5e3dc] px-2 py-1">Nimbus Demo (p001)</span>
+              <span className="rounded border border-[#e5e3dc] px-2 py-1">0% Avail Guard</span>
+              <span className="rounded border border-[#e5e3dc] px-2 py-1">Human Approve</span>
+            </div>
+          </Link>
+
+          {/* Bento 2 (5 cols) */}
+          <Link
+            href="/talent"
+            className="group rounded-2xl border border-[#e5e3dc] bg-white p-6 transition hover:border-[#111111] md:col-span-5"
+          >
+            <div className="flex items-center justify-between">
+              <span className="rounded-md bg-emerald-50 px-2.5 py-1 font-mono-tech text-[11px] font-semibold text-emerald-700">
+                02 · HR / L&amp;D
+              </span>
+              <Users className="h-4 w-4 text-zinc-400 transition group-hover:text-[#111111]" />
+            </div>
+            <h3 className="mt-4 text-xl font-bold text-[#111111]">
+              Evidence Beats Self-Report Claims
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+              Every skill links to a verifiable source. Shipped projects weight{" "}
+              <span className="font-mono-tech font-semibold text-[#111111]">1.0x</span>,
+              certifications{" "}
+              <span className="font-mono-tech font-semibold text-[#111111]">0.85x</span>,
+              and bare self-reports{" "}
+              <span className="font-mono-tech font-semibold text-[#111111]">0.45x</span>.
+            </p>
+          </Link>
+
+          {/* Bento 3 (5 cols) */}
+          <Link
+            href="/gaps"
+            className="group rounded-2xl border border-[#e5e3dc] bg-white p-6 transition hover:border-[#111111] md:col-span-5"
+          >
+            <div className="flex items-center justify-between">
+              <span className="rounded-md bg-amber-50 px-2.5 py-1 font-mono-tech text-[11px] font-semibold text-amber-800">
+                03 · LEADERSHIP
+              </span>
+              <BarChart3 className="h-4 w-4 text-zinc-400 transition group-hover:text-[#111111]" />
+            </div>
+            <h3 className="mt-4 text-xl font-bold text-[#111111]">
+              Train vs. Move vs. Hire Numbers
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+              Compare every skill gap side-by-side with time and ₹ savings:{" "}
+              <span className="font-mono-tech text-xs text-[#111111]">
+                Move ~1w · Train ~2w · Hire ~6w
+              </span>
+              . One avoided contractor (~₹3.5L) pays for 19 months of Within.
+            </p>
+          </Link>
+
+          {/* Bento 4 (7 cols) */}
+          <Link
+            href="/my-passport"
+            className="group rounded-2xl border border-[#e5e3dc] bg-white p-6 transition hover:border-[#111111] md:col-span-7"
+          >
+            <div className="flex items-center justify-between">
+              <span className="rounded-md bg-violet-50 px-2.5 py-1 font-mono-tech text-[11px] font-semibold text-violet-700">
+                04 · EMPLOYEE AGENCY &amp; GUARDRAILS
+              </span>
+              <UserCheck className="h-4 w-4 text-zinc-400 transition group-hover:text-[#111111]" />
+            </div>
+            <h3 className="mt-4 text-xl font-bold text-[#111111]">
+              Skill Passport: Zero Surveillance, Full Control
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-600">
+              Employees inspect what projects earned them credit, dispute inaccurate
+              inferences, update availability, and express interest in open projects.
+              Protected attributes (gender, age, religion, caste) are stripped at intake.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3 text-xs text-zinc-600">
+              <span className="inline-flex items-center gap-1">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" /> Protected attributes blocked
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" /> No Slack/DM monitoring
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Sparkles className="h-3.5 w-3.5 text-violet-600" /> Opt-in internal mobility
               </span>
             </div>
+          </Link>
+        </div>
+      </section>
 
-            <div className="grid gap-4 lg:grid-cols-2">
-              {analysis.rolePlans.map((plan) => {
-                const candidate = plan.selectedCandidate;
-                const approval = getApprovalForRole(plan.role.role);
-                const isExpanded = expandedRole === plan.role.role;
-
-                return (
-                  <div
-                    key={plan.role.role}
-                    className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
-                  >
-                    <div>
-                      {/* Role Header */}
-                      <div className="flex flex-wrap items-start justify-between gap-2 border-b border-slate-100 pb-3">
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <h3 className="text-base font-bold text-slate-900">
-                              {plan.role.role}
-                            </h3>
-                            <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
-                              {plan.role.level} · {plan.role.allocation_percent}% alloc
-                            </span>
-                          </div>
-                          <div className="mt-1.5 flex flex-wrap gap-1.5">
-                            {plan.role.skills.map((s) => (
-                              <span
-                                key={s}
-                                className="rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700"
-                              >
-                                {s}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-
-                        {plan.status === "filled_internal" && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-800">
-                            <CheckCircle2 className="h-3.5 w-3.5" />
-                            Staff Internally
-                          </span>
-                        )}
-                        {plan.status === "partial_move" && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800">
-                            <ArrowRightLeft className="h-3.5 w-3.5" />
-                            Move / Reallocate
-                          </span>
-                        )}
-                        {plan.status === "upskill_candidate" && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2.5 py-1 text-xs font-semibold text-sky-800">
-                            <GraduationCap className="h-3.5 w-3.5" />
-                            Train Adjacent
-                          </span>
-                        )}
-                        {plan.status === "external_hire_needed" && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-2.5 py-1 text-xs font-semibold text-rose-800">
-                            <BriefcaseBusiness className="h-3.5 w-3.5" />
-                            External Hire
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Selected Candidate */}
-                      {candidate ? (
-                        <div className="mt-4 space-y-3">
-                          <div className="flex flex-wrap items-start justify-between gap-2">
-                            <div>
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="text-sm font-bold text-slate-900">
-                                  {candidate.name}
-                                </span>
-                                <span className="text-xs text-slate-500">
-                                  ({candidate.title} · {candidate.location})
-                                </span>
-                                {candidate.isHiddenTalent && (
-                                  <span className="inline-flex items-center gap-1 rounded-full bg-purple-100 px-2 py-0.5 text-[11px] font-bold text-purple-800 border border-purple-200">
-                                    <Sparkles className="h-3 w-3" />
-                                    Hidden Talent
-                                  </span>
-                                )}
-                              </div>
-                              {candidate.hiddenTalentReason && (
-                                <p className="mt-1 text-xs text-purple-700">
-                                  {candidate.hiddenTalentReason}
-                                </p>
-                              )}
-                            </div>
-
-                            <div className="text-right">
-                              <div className="text-lg font-bold text-indigo-600">
-                                {candidate.totalScore}/100
-                              </div>
-                              <div className="text-[11px] text-slate-500">
-                                Avail: {candidate.availabilityPercent}% /{" "}
-                                {candidate.requiredAllocationPercent}% req
-                              </div>
-                            </div>
-                          </div>
-
-                          {/* Evidence Excerpts */}
-                          <div className="rounded-xl bg-slate-50 p-3 text-xs space-y-1.5 border border-slate-100">
-                            <div className="font-semibold text-slate-700 flex items-center gap-1.5">
-                              <FileText className="h-3.5 w-3.5 text-indigo-600" />
-                              Verifiable Evidence &amp; Reasoning:
-                            </div>
-                            {candidate.explanation.map((line, i) => (
-                              <p key={i} className="text-slate-600 leading-relaxed">
-                                • {line}
-                              </p>
-                            ))}
-                          </div>
-
-                          {/* Missing Skills */}
-                          {candidate.missingSkills.length > 0 && (
-                            <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                              <span className="font-semibold text-slate-600">
-                                Missing skills:
-                              </span>
-                              {candidate.missingSkills.map((ms) => (
-                                <span
-                                  key={ms}
-                                  className="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 font-medium text-amber-800"
-                                >
-                                  {ms}
-                                </span>
-                              ))}
-                            </div>
-                          )}
-
-                          {/* Gap / Train / Move Action */}
-                          {plan.gapAction && (
-                            <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 space-y-1.5">
-                              <div className="font-semibold flex items-center gap-1.5">
-                                <AlertTriangle className="h-3.5 w-3.5" />
-                                {plan.gapAction.headline}
-                              </div>
-                              <p className="text-amber-800">{plan.gapAction.details}</p>
-                              <div className="flex flex-wrap gap-1.5 pt-1 text-[11px] font-medium">
-                                <span className="rounded bg-white/80 px-2 py-0.5 border border-amber-200">
-                                  Move: ~1w
-                                </span>
-                                <span className="rounded bg-white/80 px-2 py-0.5 border border-amber-200">
-                                  Train: ~
-                                  {candidate.adjacentMatches[0]?.estimatedWeeksToLearn ?? 2}w
-                                </span>
-                                <span className="rounded bg-white/80 px-2 py-0.5 border border-amber-200">
-                                  Hire external: ~6w
-                                </span>
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      ) : (
-                        <div className="mt-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-800">
-                          {plan.gapAction?.details}
-                        </div>
-                      )}
-
-                      {/* Flagged 0% availability matches */}
-                      {plan.unavailableMatches.length > 0 && (
-                        <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
-                          <span className="inline-flex items-center gap-1 font-semibold text-slate-800">
-                            <UserX className="h-3.5 w-3.5 text-rose-500" />
-                            Unavailable skill match skipped:
-                          </span>{" "}
-                          {plan.unavailableMatches
-                            .map(
-                              (u) =>
-                                `${u.name} (${u.title}, ${u.availabilityPercent}% avail — score ${u.totalScore})`
-                            )
-                            .join(", ")}
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Footer: Human approval + Alternates toggle */}
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
-                      {candidate ? (
-                        <div className="flex items-center gap-2">
-                          <button
-                            onClick={() => handleApprove(candidate, "approved")}
-                            className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                              approval?.decision === "approved" &&
-                              approval.employeeId === candidate.employeeId
-                                ? "bg-emerald-600 text-white"
-                                : "bg-slate-900 text-white hover:bg-slate-800"
-                            }`}
-                          >
-                            <ThumbsUp className="h-3.5 w-3.5" />
-                            {approval?.decision === "approved" &&
-                            approval.employeeId === candidate.employeeId
-                              ? "Approved by Lead"
-                              : "Approve Assignment"}
-                          </button>
-                          <button
-                            onClick={() => handleApprove(candidate, "deferred")}
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
-                          >
-                            <Clock className="h-3.5 w-3.5" />
-                            Defer
-                          </button>
-                        </div>
-                      ) : (
-                        <span className="text-xs font-medium text-rose-700">
-                          Open External Requisition
-                        </span>
-                      )}
-
-                      {plan.topCandidates.length > 1 && (
-                        <button
-                          onClick={() =>
-                            setExpandedRole(isExpanded ? null : plan.role.role)
-                          }
-                          className="inline-flex items-center gap-1 text-xs font-medium text-indigo-600 hover:text-indigo-800"
-                        >
-                          {isExpanded ? (
-                            <>
-                              Hide alternates <ChevronUp className="h-3.5 w-3.5" />
-                            </>
-                          ) : (
-                            <>
-                              View {plan.topCandidates.length - 1} alternate(s){" "}
-                              <ChevronDown className="h-3.5 w-3.5" />
-                            </>
-                          )}
-                        </button>
-                      )}
-                    </div>
-
-                    {isExpanded && (
-                      <div className="mt-3 space-y-2 border-t border-slate-100 pt-3">
-                        {plan.topCandidates.slice(1).map((alt) => (
-                          <div
-                            key={alt.employeeId}
-                            className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2 text-xs"
-                          >
-                            <div>
-                              <span className="font-semibold text-slate-800">
-                                {alt.name}
-                              </span>{" "}
-                              <span className="text-slate-500">
-                                ({alt.title} · {alt.availabilityPercent}% avail)
-                              </span>
-                            </div>
-                            <span className="font-bold text-slate-700">
-                              {alt.totalScore}/100
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        </>
-      )}
+      {/* Bottom CTA Bar */}
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#111111] bg-[#111111] px-6 py-5 text-white">
+        <div>
+          <div className="font-mono-tech text-[11px] uppercase tracking-wider text-zinc-400">
+            nimbus retail demo ready · ₹250–₹400 / employee / month
+          </div>
+          <div className="mt-1 text-lg font-bold">
+            See all 6 Nimbus Retail demo steps run live in one click.
+          </div>
+        </div>
+        <Link
+          href="/studio"
+          className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-[#111111] transition hover:bg-blue-500 hover:text-white"
+        >
+          Open Staffing Studio <ArrowRight className="h-4 w-4" />
+        </Link>
+      </section>
     </div>
   );
 }

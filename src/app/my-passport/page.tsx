@@ -85,11 +85,14 @@ export default function MyPassportPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
+          <span className="font-mono-tech text-[11px] uppercase tracking-wider text-zinc-500">
+            employee agency · zero surveillance
+          </span>
+          <h1 className="text-2xl font-extrabold tracking-tight text-[#111111]">
             My Skill Passport &amp; Opportunity Radar
           </h1>
-          <p className="text-sm text-slate-600">
-            Employee transparency portal: see what evidence gave you credit, update availability, add work proof, and opt into matching internal projects.
+          <p className="text-sm text-zinc-600">
+            See what evidence gave you credit, dispute inaccurate inferences, update availability, add work proof, and opt into matching internal projects.
           </p>
         </div>
 
