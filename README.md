@@ -1,7 +1,7 @@
 # Withinn
 
 **Track:** Human Capital Exchange (Track 2)  
-**Team:** Redteam  
+**Team:** Red-team  
 **Members:** Shivam & Team Redteam  
 
 ## What it does
