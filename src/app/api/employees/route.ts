@@ -72,6 +72,7 @@ export async function PATCH(req: NextRequest) {
     employeeId: string;
     availability_percent?: number;
     addProjectEvidence?: string;
+    addManagerReview?: string;
     addSelfSkill?: string;
     expressInterestProjectId?: string;
     toggleDisputeSkill?: string;
@@ -90,6 +91,10 @@ export async function PATCH(req: NextRequest) {
   if (body.addProjectEvidence?.trim()) {
     const { cleanText } = sanitizeInputText(body.addProjectEvidence.trim());
     emp.project_history = [...emp.project_history, cleanText];
+  }
+  if (body.addManagerReview?.trim()) {
+    const { cleanText } = sanitizeInputText(body.addManagerReview.trim());
+    emp.manager_reviews = [...(emp.manager_reviews ?? []), cleanText];
   }
   if (body.addSelfSkill?.trim()) {
     const { cleanText } = sanitizeInputText(body.addSelfSkill.trim());

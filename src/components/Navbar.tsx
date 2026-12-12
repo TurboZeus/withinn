@@ -19,7 +19,7 @@ const NAV_ITEMS = [
   { href: "/studio", label: "Staffing Studio", persona: "Lead", icon: Briefcase },
   { href: "/talent", label: "Directory", persona: "HR", icon: Users },
   { href: "/gaps", label: "Gaps & ROI", persona: "Exec", icon: BarChart3 },
-  { href: "/my-passport", label: "Passport", persona: "Staff", icon: UserCheck },
+  { href: "/my-passport", label: "Explore", persona: "Emp", icon: UserCheck },
   { href: "/metrics", label: "Metrics", persona: "Audit", icon: ShieldCheck },
 ];
 
@@ -101,11 +101,11 @@ export function Navbar() {
                 <span>Talent Directory</span>
               </Link>
               <Link
-                href="/gaps"
+                href="/my-passport"
                 onClick={() => setLogoMenuOpen(false)}
                 className="flex items-center justify-between rounded-xl px-2.5 py-2 text-xs font-medium text-zinc-300 hover:bg-zinc-800/80 hover:text-white"
               >
-                <span>Skill Gaps &amp; ROI</span>
+                <span>Employee Explore</span>
               </Link>
             </div>
           )}
