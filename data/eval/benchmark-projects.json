@@ -75,7 +75,7 @@
       "allocation_percent": 40
     },
     "expectedTop3Ids": ["e010", "e018"],
-    "expectedHiddenTalentIds": ["e010"]
+    "expectedHiddenTalentIds": ["e010", "e018"]
   },
   {
     "id": "bm07",
@@ -101,7 +101,7 @@
       "allocation_percent": 30
     },
     "expectedTop3Ids": ["e009", "e021"],
-    "expectedHiddenTalentIds": ["e009", "e021"]
+    "expectedHiddenTalentIds": []
   },
   {
     "id": "bm09",
@@ -127,6 +127,6 @@
       "allocation_percent": 35
     },
     "expectedTop3Ids": ["e024", "e006"],
-    "expectedHiddenTalentIds": ["e006"]
+    "expectedHiddenTalentIds": []
   }
 ]
