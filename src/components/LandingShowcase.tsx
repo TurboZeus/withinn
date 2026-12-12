@@ -369,15 +369,15 @@ export function LandingShowcase({
 
         <Link
           href="/studio"
-          className="group inline-flex items-center gap-3 rounded-full bg-[#111111] px-9 py-4 text-white transition hover:bg-blue-600"
+          className="group inline-flex items-baseline gap-2.5 rounded-full bg-[#111111] px-9 py-4 text-white transition hover:bg-blue-600"
         >
-          <span className="font-mono-tech text-xs uppercase tracking-widest text-zinc-300 group-hover:text-blue-100">
+          <span className="font-serif-editorial text-lg font-normal italic text-zinc-300 transition group-hover:text-blue-100">
             Launch
           </span>
-          <span className="font-serif-editorial text-2xl font-normal italic tracking-wide">
+          <span className="font-serif-editorial text-2xl font-normal italic tracking-wide text-white">
             Withinn Studio
           </span>
-          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          <ArrowRight className="ml-0.5 h-4 w-4 self-center transition-transform group-hover:translate-x-0.5" />
         </Link>
 
         <div className="inline-flex items-center gap-2 rounded-full border border-[#e5e3dc] bg-white px-4 py-1.5 font-mono-tech text-[11px] uppercase tracking-widest text-zinc-500">
