@@ -11,6 +11,7 @@
 ## Demo
 
 - **Live URL:** https://withinn-app.vercel.app
+- **demo video:** https://drive.google.com/file/d/1BvuyhAl7st8cP-p90UciYRRNMgw08KM7/view?usp=sharing
 - **Routes:**
   - `/` — Interactive 3D skill-lattice landing page & live before/after example
   - `/studio` — Project Staffing Studio (plain-language intake, 1-click CSV shortlist export, human approval)
