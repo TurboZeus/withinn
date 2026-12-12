@@ -20,7 +20,7 @@
   {
     "id": "cv04",
     "title": "Store Operations Manager",
-    "text": "Led festive-season stock planning for 12 stores for five years and piloted shelf-level replenishment rules and vendor negotiation.",
+    "text": "Led festive-season stock planning for 12 stores for five years, piloted shelf-level replenishment rules, and coordinated cross-functional vendor negotiations.",
     "expectedSkills": ["Inventory planning", "Retail operations", "Stakeholder management"]
   },
   {
@@ -50,7 +50,7 @@
   {
     "id": "cv09",
     "title": "Supply Chain Coordinator",
-    "text": "Automated safety stock alerts in Python and BigQuery SQL; managed store replenishment across 8 regions.",
+    "text": "Automated safety stock alerts in Python and BigQuery SQL; managed store replenishment across 8 regions and coordinated retail operations.",
     "expectedSkills": ["Inventory planning", "Python", "SQL", "Retail operations"]
   },
   {
@@ -58,5 +58,65 @@
     "title": "Product Operations Associate",
     "text": "Conducted usability testing and wireframing in Figma; ran split testing experiments and sprint coordination in Jira.",
     "expectedSkills": ["User research", "Figma", "A/B testing", "Agile delivery"]
+  },
+  {
+    "id": "cv11",
+    "title": "Procurement Coordinator",
+    "text": "Built a supplier scorecard in Power BI and SQL to compare lead times, fill rates, and vendor performance.",
+    "expectedSkills": ["Supplier management", "Data visualisation", "SQL"]
+  },
+  {
+    "id": "cv12",
+    "title": "Order Support Specialist",
+    "text": "Built REST APIs in Node.js and PostgreSQL to synchronize order status across point-of-sale systems.",
+    "expectedSkills": ["API development", "SQL", "Point-of-sale systems"]
+  },
+  {
+    "id": "cv13",
+    "title": "Store Supervisor",
+    "text": "Produced Power BI dashboards using SQL for weekly sell-through and stockout reporting.",
+    "expectedSkills": ["Data visualisation", "SQL"]
+  },
+  {
+    "id": "cv14",
+    "title": "Payroll Analyst",
+    "text": "Built a Python model using Prophet to forecast seasonal retail demand and back-tested forecast error.",
+    "expectedSkills": ["Python", "Time-series forecasting"]
+  },
+  {
+    "id": "cv15",
+    "title": "Quality Assurance Analyst",
+    "text": "Automated checkout regression tests in Playwright and Cypress, then validated REST API contracts.",
+    "expectedSkills": ["Test automation", "API development"]
+  },
+  {
+    "id": "cv16",
+    "title": "CRM Coordinator",
+    "text": "Owned campaign management for automated loyalty email journeys, segmented members in Braze, and tested variants with A/B testing.",
+    "expectedSkills": ["Marketing automation", "Campaign management", "Customer segmentation", "A/B testing", "Email marketing"]
+  },
+  {
+    "id": "cv17",
+    "title": "Mobile App Developer",
+    "text": "Built a Flutter mobile app and integrated REST endpoints for store-associate inventory lookup and replenishment planning.",
+    "expectedSkills": ["Mobile development", "API development", "Inventory planning"]
+  },
+  {
+    "id": "cv18",
+    "title": "Category Planner",
+    "text": "Optimized seasonal assortment and markdown pricing using sell-through rates and supplier scorecard.",
+    "expectedSkills": ["Assortment planning", "Pricing strategy", "Supplier management"]
+  },
+  {
+    "id": "cv19",
+    "title": "Research Associate",
+    "text": "Conducted user research interviews and Figma prototype tests for a checkout redesign.",
+    "expectedSkills": ["User research", "Figma"]
+  },
+  {
+    "id": "cv20",
+    "title": "Logistics Planner",
+    "text": "Analyzed delivery routes with Python and BigQuery SQL to improve on-time fulfillment reporting.",
+    "expectedSkills": ["Logistics analytics", "Python", "SQL"]
   }
 ]

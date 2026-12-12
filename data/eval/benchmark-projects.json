@@ -9,8 +9,8 @@
       "level": "intermediate",
       "allocation_percent": 40
     },
-    "expectedTop3Ids": ["e001", "e007"],
-    "expectedHiddenTalentIds": ["e001"]
+    "expectedTop3Ids": ["e001", "e015"],
+    "expectedHiddenTalentIds": ["e001", "e015"]
   },
   {
     "id": "bm02",
@@ -48,8 +48,8 @@
       "level": "intermediate",
       "allocation_percent": 40
     },
-    "expectedTop3Ids": ["e006"],
-    "expectedHiddenTalentIds": ["e006"]
+    "expectedTop3Ids": ["e006", "e024"],
+    "expectedHiddenTalentIds": ["e006", "e024"]
   },
   {
     "id": "bm05",
@@ -63,5 +63,70 @@
     },
     "expectedTop3Ids": ["e008", "e004"],
     "expectedHiddenTalentIds": ["e008"]
+  },
+  {
+    "id": "bm06",
+    "projectName": "Omnichannel returns and order visibility",
+    "description": "Integrate omnichannel order status with point-of-sale systems.",
+    "role": {
+      "role": "Order integration specialist",
+      "skills": ["API development", "SQL", "Point-of-sale systems"],
+      "level": "intermediate",
+      "allocation_percent": 40
+    },
+    "expectedTop3Ids": ["e010", "e018"],
+    "expectedHiddenTalentIds": ["e010"]
+  },
+  {
+    "id": "bm07",
+    "projectName": "Regional replenishment and waste reduction",
+    "description": "Plan demand and replenishment using inventory signals and SQL.",
+    "role": {
+      "role": "Demand planning analyst",
+      "skills": ["Demand planning", "Inventory planning", "SQL"],
+      "level": "intermediate",
+      "allocation_percent": 40
+    },
+    "expectedTop3Ids": ["e014", "e027", "e011"],
+    "expectedHiddenTalentIds": ["e014", "e027", "e011"]
+  },
+  {
+    "id": "bm08",
+    "projectName": "Regional replenishment and waste reduction",
+    "description": "Compare supplier performance in visual dashboards.",
+    "role": {
+      "role": "Supplier performance analyst",
+      "skills": ["Supplier management", "Data visualisation"],
+      "level": "intermediate",
+      "allocation_percent": 30
+    },
+    "expectedTop3Ids": ["e009", "e021"],
+    "expectedHiddenTalentIds": ["e009", "e021"]
+  },
+  {
+    "id": "bm09",
+    "projectName": "Loyalty personalization pilot",
+    "description": "Segment customers and analyze loyalty behavior.",
+    "role": {
+      "role": "Customer insights analyst",
+      "skills": ["Customer segmentation", "Customer analytics", "SQL"],
+      "level": "intermediate",
+      "allocation_percent": 35
+    },
+    "expectedTop3Ids": ["e013", "e024"],
+    "expectedHiddenTalentIds": ["e013"]
+  },
+  {
+    "id": "bm10",
+    "projectName": "Loyalty personalization pilot",
+    "description": "Automate loyalty campaigns and measure experiments.",
+    "role": {
+      "role": "Lifecycle campaign lead",
+      "skills": ["Marketing automation", "Campaign management", "A/B testing"],
+      "level": "intermediate",
+      "allocation_percent": 35
+    },
+    "expectedTop3Ids": ["e024", "e006"],
+    "expectedHiddenTalentIds": ["e006"]
   }
 ]
