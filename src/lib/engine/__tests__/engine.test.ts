@@ -21,6 +21,10 @@ assert.equal(normalizeSkillName("ReactJS"), "React");
 assert.equal(normalizeSkillName("React.js"), "React");
 assert.equal(normalizeSkillName("ARIMA"), "Time-series forecasting");
 assert.equal(normalizeSkillName("PostgreSQL"), "SQL");
+assert.equal(normalizeSkillName("Node.js"), "API development");
+assert.equal(normalizeSkillName("Power Query"), "Data preparation");
+assert.equal(normalizeSkillName("Shopify"), "E-commerce platforms");
+assert.equal(normalizeSkillName("Playwright"), "Test automation");
 
 // 2. Guardrail checks (protected attributes & surveillance blocked)
 const sanitized = sanitizeInputText("Male engineer, age: 29, from Slack DM logs");
