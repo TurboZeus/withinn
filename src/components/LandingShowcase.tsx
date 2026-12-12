@@ -379,7 +379,7 @@ export function LandingShowcase({
 
         <div className="inline-flex items-center gap-2 rounded-full border border-[#e5e3dc] bg-white px-4 py-1.5 font-mono-tech text-[11px] uppercase tracking-widest text-zinc-500">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-          Built at HackNova 2026 · Track 2: Human Capital Exchange
+          Built at HackNova 2026
         </div>
       </section>
 
