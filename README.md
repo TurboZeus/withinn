@@ -54,8 +54,8 @@ Required environment variables (names only, no values — runs 100% offline with
 ## Metric
 
 - **Metric:** CV Skill Extraction Precision / Recall / F1, Top-3 Match Agreement, Internal Fill Rate, Hidden Talent Rate (`npm run eval`)
-- **Result:** Extraction Precision **100%**, Recall **93.9%**, F1 **96.9%**; Top-3 Match Agreement **100%**; Internal Fill Rate **100%** (ready + move/train); Hidden Talent Rate **71.4%**
-- **How we measured it:** Automated TypeScript benchmark (`src/lib/eval/run-eval.ts`) executed against 10 synthetic hand-labeled CVs (`data/eval/labeled-cvs.json`) and 5 benchmark role queries (`data/eval/benchmark-projects.json`).
+- **Result:** Extraction Precision **100%**, Recall **100%**, F1 **100%**; Top-3 Match Agreement **100%** (20/20 expected candidates); Internal Fill Rate **100%** (15/15 roles filled internally or move/train); Hidden Talent Rate **66.7%** (10/15 selected candidate-role recommendations).
+- **How we measured it:** Automated TypeScript benchmark (`src/lib/eval/run-eval.ts`) against 20 synthetic hand-labeled CVs (`data/eval/labeled-cvs.json`) and 10 benchmark role queries (`data/eval/benchmark-projects.json`). Staffing metrics use 30 synthetic employee profiles and all 15 roles across the five projects in `data/projects.json`.
 
 ## What is real and what is mocked
 
