@@ -12,7 +12,6 @@ import {
   FileText,
   ShieldCheck,
 } from "lucide-react";
-import { SkillConstellationCanvas } from "@/components/SkillConstellationCanvas";
 
 interface LandingShowcaseProps {
   extractionF1: number;
@@ -83,16 +82,6 @@ export function LandingShowcase({
 
   return (
     <div className="relative pb-20 text-white">
-      {/* Full-bleed dark spatial backdrop (Singularity-inspired, no planets/asteroids) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0 -z-10 bg-[#06070a]"
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.16),transparent_55%),radial-gradient(ellipse_at_bottom_right,rgba(124,58,237,0.12),transparent_50%)]" />
-      </div>
-
-      {/* Real-time 3D interactive skill-network constellation */}
-      <SkillConstellationCanvas />
 
       {/* Minimal Singularity-style Chapter HUD on right edge (desktop) */}
       <aside

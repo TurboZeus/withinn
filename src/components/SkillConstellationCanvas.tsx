@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 interface Node3D {
   x: number;
@@ -60,6 +61,8 @@ function createSkillLattice(count: number): Node3D[] {
 
 export function SkillConstellationCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const pathname = usePathname();
+  const isLanding = pathname === "/";
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -222,7 +225,9 @@ export function SkillConstellationCanvas() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 opacity-85"
+      className={`pointer-events-none fixed inset-0 z-0 transition-opacity duration-500 ${
+        isLanding ? "opacity-85" : "opacity-35"
+      }`}
     />
   );
 }

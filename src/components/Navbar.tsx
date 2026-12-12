@@ -45,13 +45,7 @@ export function Navbar() {
   }, [logoMenuOpen]);
 
   return (
-    <header
-      className={`sticky top-0 z-30 border-b backdrop-blur-md transition-colors duration-300 ${
-        isLanding
-          ? "border-zinc-800/80 bg-[#06070a]/75 text-white"
-          : "border-[#e5e3dc] bg-[#f7f6f2]/90 text-[#111111]"
-      }`}
-    >
+    <header className="sticky top-0 z-30 border-b border-zinc-800/80 bg-[#06070a]/80 text-white backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <div className="relative" ref={menuRef}>
           <Link
@@ -64,20 +58,10 @@ export function Navbar() {
             }}
             className="group flex items-center gap-2.5"
           >
-            <div
-              className={`flex h-8 w-8 items-center justify-center rounded-lg border transition ${
-                isLanding
-                  ? "border-zinc-700 bg-white text-[#111111] group-hover:border-blue-500 group-hover:bg-blue-500 group-hover:text-white"
-                  : "border-[#111111] bg-[#111111] text-white group-hover:border-blue-600 group-hover:bg-blue-600"
-              }`}
-            >
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-700 bg-white text-[#111111] transition group-hover:border-blue-500 group-hover:bg-blue-500 group-hover:text-white">
               <span className="font-mono-tech text-xs font-bold tracking-tighter">W/</span>
             </div>
-            <span
-              className={`text-base font-extrabold tracking-tight ${
-                isLanding ? "text-white" : "text-[#111111]"
-              }`}
-            >
+            <span className="text-base font-extrabold tracking-tight text-white">
               withinn
             </span>
           </Link>
@@ -85,7 +69,7 @@ export function Navbar() {
           {/* Subtle hovering quick-jump pop-up on landing logo click */}
           {logoMenuOpen && isLanding && (
             <div className="animate-fade-slide-up absolute left-0 top-11 z-50 w-56 rounded-2xl border border-zinc-800 bg-[#101218]/95 p-2 text-white shadow-2xl backdrop-blur-xl">
-              <div className="px-2.5 py-1.5 font-mono-tech text-[10px] uppercase tracking-wider text-zinc-400 flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5 px-2.5 py-1.5 font-mono-tech text-[10px] uppercase tracking-wider text-zinc-400">
                 <Compass className="h-3 w-3 text-blue-400" />
                 Quick Jump
               </div>
@@ -137,23 +121,15 @@ export function Navbar() {
                 href={item.href}
                 className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
                   active
-                    ? isLanding
-                      ? "bg-white text-[#111111]"
-                      : "bg-[#111111] text-white"
-                    : isLanding
-                    ? "text-zinc-400 hover:bg-zinc-900 hover:text-white"
-                    : "text-zinc-600 hover:bg-white hover:text-[#111111]"
+                    ? "bg-white text-[#111111]"
+                    : "text-zinc-400 hover:bg-zinc-900 hover:text-white"
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
                 <span>{item.label}</span>
                 <span
                   className={`hidden font-mono-tech text-[10px] lg:inline ${
-                    active
-                      ? isLanding
-                        ? "text-zinc-600"
-                        : "text-zinc-300"
-                      : "text-zinc-500"
+                    active ? "text-zinc-600" : "text-zinc-500"
                   }`}
                 >
                   {item.persona}
