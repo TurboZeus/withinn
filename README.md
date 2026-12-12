@@ -10,6 +10,7 @@ TalentLens is an evidence-backed internal skills intelligence and talent mobilit
 
 ## Demo
 
+- **Live production URL:** https://redteam-pi.vercel.app
 - **Live local URL:** `http://localhost:3000`
 - **Persona routes:**
   - `/` — Project Staffing Studio (1-click Nimbus Retail *Demand forecasting dashboard* scenario)
