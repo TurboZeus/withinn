@@ -180,13 +180,44 @@ export default function MyPassportPage() {
                   {currentEmployee.skills.map((s, idx) => (
                     <div
                       key={`${s.skill}-${idx}`}
-                      className="rounded-xl border border-slate-200 p-3 text-xs"
+                      className={`rounded-xl border p-3 text-xs ${
+                        s.disputedByEmployee
+                          ? "border-rose-200 bg-rose-50/60 opacity-75"
+                          : "border-slate-200 bg-white"
+                      }`}
                     >
-                      <div className="flex items-center justify-between">
-                        <span className="font-bold text-slate-900">{s.skill}</span>
-                        <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">
-                          {s.sourceType.replace("_", " ")}
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`font-bold ${
+                            s.disputedByEmployee
+                              ? "line-through text-rose-700"
+                              : "text-slate-900"
+                          }`}
+                        >
+                          {s.skill}
                         </span>
+                        <div className="flex items-center gap-1.5">
+                          <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">
+                            {s.sourceType.replace("_", " ")}
+                          </span>
+                          <button
+                            onClick={() =>
+                              patchEmployee(
+                                { toggleDisputeSkill: s.skill },
+                                s.disputedByEmployee
+                                  ? `Restored ${s.skill} to your active profile.`
+                                  : `Flagged ${s.skill} as inaccurate — excluded from matching.`
+                              )
+                            }
+                            className={`rounded px-1.5 py-0.5 text-[10px] font-semibold transition ${
+                              s.disputedByEmployee
+                                ? "bg-emerald-100 text-emerald-800 hover:bg-emerald-200"
+                                : "bg-rose-50 text-rose-700 hover:bg-rose-100"
+                            }`}
+                          >
+                            {s.disputedByEmployee ? "Restore" : "Dispute"}
+                          </button>
+                        </div>
                       </div>
                       <p className="mt-1 text-slate-600">{s.excerpt}</p>
                     </div>

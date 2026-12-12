@@ -146,12 +146,18 @@ export function buildEmployeeProfile(raw: RawEmployee): EmployeeProfile {
   }
 
   // Deduplicate by (skill + sourceType + excerpt), keeping strongest evidence
+  const disputedSet = new Set(
+    (raw.disputed_skills ?? []).map((s) => s.trim().toLowerCase())
+  );
   const unique = new Map<string, SkillEvidence>();
   for (const item of allEvidence) {
     const key = `${item.skill}::${item.sourceType}::${item.excerpt}`;
     const prev = unique.get(key);
     if (!prev || item.sourceWeight > prev.sourceWeight) {
-      unique.set(key, item);
+      unique.set(key, {
+        ...item,
+        disputedByEmployee: disputedSet.has(item.skill.toLowerCase()),
+      });
     }
   }
 

@@ -74,6 +74,7 @@ export async function PATCH(req: NextRequest) {
     addProjectEvidence?: string;
     addSelfSkill?: string;
     expressInterestProjectId?: string;
+    toggleDisputeSkill?: string;
   };
 
   const rawList = readRawEmployees();
@@ -104,6 +105,16 @@ export async function PATCH(req: NextRequest) {
       curr.add(body.expressInterestProjectId);
     }
     emp.expressed_interest_project_ids = Array.from(curr);
+  }
+  if (body.toggleDisputeSkill?.trim()) {
+    const target = body.toggleDisputeSkill.trim();
+    const curr = new Set(emp.disputed_skills ?? []);
+    if (curr.has(target)) {
+      curr.delete(target);
+    } else {
+      curr.add(target);
+    }
+    emp.disputed_skills = Array.from(curr);
   }
 
   rawList[idx] = emp;

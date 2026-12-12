@@ -66,4 +66,16 @@ assert.equal(dataEngPlan.status, "partial_move");
 const parsed = parseProjectBrief(p001.description, p001.name, p001.company);
 assert.equal(parsed.roles.length, 4);
 
+// 5. Disputed skills are excluded from matching
+const e001Raw = employeesRaw.find((e) => e.id === "e001")!;
+const e001Disputed = buildEmployeeProfile({
+  ...e001Raw,
+  disputed_skills: ["Time-series forecasting"],
+});
+assert.ok(
+  e001Disputed.skills.some(
+    (s) => s.skill === "Time-series forecasting" && s.disputedByEmployee === true
+  )
+);
+
 console.log("All Human Capital Exchange engine assertions passed!");

@@ -33,6 +33,7 @@ export interface RawEmployee {
   certifications: string[];
   manager_reviews?: string[];
   expressed_interest_project_ids?: string[];
+  disputed_skills?: string[];
 }
 
 export interface EmployeeProfile extends RawEmployee {

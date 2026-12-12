@@ -152,6 +152,11 @@ export default function SkillGapsPage() {
                         <BriefcaseBusiness className="h-3.5 w-3.5" /> Hire External
                       </span>
                     )}
+                    {g.recommendedAction !== "covered" && (
+                      <div className="mt-1.5 text-[11px] text-slate-500">
+                        Move ~1w · Train ~{g.adjacentCandidates[0]?.weeksToLearn ?? 3}w · Hire ~6w
+                      </div>
+                    )}
                   </td>
                 </tr>
               ))}

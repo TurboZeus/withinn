@@ -351,14 +351,43 @@ export default function StaffingStudioPage() {
                             ))}
                           </div>
 
+                          {/* Missing Skills */}
+                          {candidate.missingSkills.length > 0 && (
+                            <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                              <span className="font-semibold text-slate-600">
+                                Missing skills:
+                              </span>
+                              {candidate.missingSkills.map((ms) => (
+                                <span
+                                  key={ms}
+                                  className="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 font-medium text-amber-800"
+                                >
+                                  {ms}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+
                           {/* Gap / Train / Move Action */}
                           {plan.gapAction && (
-                            <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+                            <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 space-y-1.5">
                               <div className="font-semibold flex items-center gap-1.5">
                                 <AlertTriangle className="h-3.5 w-3.5" />
                                 {plan.gapAction.headline}
                               </div>
-                              <p className="mt-1 text-amber-800">{plan.gapAction.details}</p>
+                              <p className="text-amber-800">{plan.gapAction.details}</p>
+                              <div className="flex flex-wrap gap-1.5 pt-1 text-[11px] font-medium">
+                                <span className="rounded bg-white/80 px-2 py-0.5 border border-amber-200">
+                                  Move: ~1w
+                                </span>
+                                <span className="rounded bg-white/80 px-2 py-0.5 border border-amber-200">
+                                  Train: ~
+                                  {candidate.adjacentMatches[0]?.estimatedWeeksToLearn ?? 2}w
+                                </span>
+                                <span className="rounded bg-white/80 px-2 py-0.5 border border-amber-200">
+                                  Hire external: ~6w
+                                </span>
+                              </div>
                             </div>
                           )}
                         </div>
