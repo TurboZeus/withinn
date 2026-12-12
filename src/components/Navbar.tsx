@@ -45,7 +45,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-[#e5e3dc] bg-[#f7f6f2]/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         <div className="relative" ref={menuRef}>
           <Link
             href="/"
@@ -61,7 +61,7 @@ export function Navbar() {
               <span className="font-mono-tech text-xs font-bold tracking-tighter">W/</span>
             </div>
             <span className="text-base font-extrabold tracking-tight text-[#111111]">
-              within
+              withinn
             </span>
           </Link>
 
@@ -110,7 +110,7 @@ export function Navbar() {
           )}
         </div>
 
-        <nav className="flex flex-wrap items-center gap-1">
+        <nav className="flex items-center gap-1 overflow-x-auto">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = pathname === item.href;
@@ -118,7 +118,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
+                className={`flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition ${
                   active
                     ? "bg-[#111111] text-white"
                     : "text-zinc-600 hover:bg-white hover:text-[#111111]"
@@ -136,14 +136,6 @@ export function Navbar() {
               </Link>
             );
           })}
-          {pathname === "/" && (
-            <Link
-              href="/studio"
-              className="ml-1 hidden items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-700 sm:inline-flex"
-            >
-              Open Studio <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-          )}
         </nav>
       </div>
     </header>

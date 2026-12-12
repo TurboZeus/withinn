@@ -1,4 +1,4 @@
-# Within — Human Capital Exchange
+# Withinn — Human Capital Exchange
 
 **Track:** Human Capital Exchange (Track 2)  
 **Team:** Redteam  
@@ -6,7 +6,7 @@
 
 ## What it does
 
-**Within** (*"The talent you're hiring for is already within"*) is an evidence-backed internal skills intelligence and talent mobility platform for **Nimbus Retail**. Given a plain-language project brief, it extracts required roles and skills, uncovers hidden internal talent from shipped project history and certifications (even when job titles don't mention the skill), filters by real availability, and recommends **Staff / Move / Train / Hire** with transparent reasoning and human-in-the-loop approval.
+**Withinn** (*"The talent you're hiring for is already within"*) is an evidence-backed internal skills intelligence and talent mobility platform. Given a plain-language project brief, it extracts required roles and skills, uncovers hidden internal talent from shipped project history and certifications (even when job titles don't mention the skill), filters by real availability, and recommends **Staff / Move / Train / Hire** with transparent reasoning and human-in-the-loop approval.
 
 ## Demo
 

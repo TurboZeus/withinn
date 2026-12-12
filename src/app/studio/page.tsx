@@ -108,7 +108,7 @@ export default function StaffingStudioPage() {
               Project Staffing &amp; Hidden Talent Studio
             </h1>
             <p className="mt-1 text-sm text-zinc-600">
-              Describe a project in plain language. Within extracts required
+              Describe a project in plain language. Withinn extracts required
               skills, surfaces hidden internal talent backed by project evidence,
               checks real availability, and recommends Train / Move / Hire.
             </p>

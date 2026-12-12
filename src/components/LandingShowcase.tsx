@@ -70,12 +70,7 @@ export function LandingShowcase({
     <div className="pb-16">
       {/* ACT 1: Big Awwwards Editorial Opening */}
       <section className="relative flex min-h-[78vh] flex-col items-center justify-center rounded-3xl border border-[#e5e3dc] bg-white bg-hairline-grid px-6 py-16 text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#e5e3dc] bg-[#f7f6f2] px-3.5 py-1 font-mono-tech text-[11px] uppercase tracking-widest text-zinc-700">
-          <span className="h-2 w-2 rounded-full bg-emerald-500" />
-          internal skills intelligence
-        </div>
-
-        <h1 className="mt-8 max-w-4xl text-5xl font-extrabold tracking-tight text-[#111111] sm:text-6xl lg:text-[4.5rem] lg:leading-[1.03]">
+        <h1 className="max-w-4xl text-5xl font-extrabold tracking-tight text-[#111111] sm:text-6xl lg:text-[4.5rem] lg:leading-[1.03]">
           The talent you&apos;re hiring for is{" "}
           <span className="font-serif-editorial font-normal italic text-blue-600">
             already within.
@@ -83,7 +78,7 @@ export function LandingShowcase({
         </h1>
 
         <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg">
-          <strong className="font-semibold text-[#111111]">Within</strong> reads
+          <strong className="font-semibold text-[#111111]">Withinn</strong> reads
           verifiable project proof—not stale job titles—to uncover hidden
           internal talent before you spend weeks hiring outside.
         </p>
@@ -160,7 +155,7 @@ export function LandingShowcase({
                     : "text-zinc-400 hover:text-white"
                 }`}
               >
-                With Within Engine
+                With Withinn Engine
               </button>
             </div>
           </div>
@@ -294,7 +289,7 @@ export function LandingShowcase({
                   <div className="space-y-3">
                     <div className="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-5 space-y-2">
                       <div className="font-mono-tech text-xs font-bold uppercase text-rose-300">
-                        Without Within · Traditional HR Title Search
+                        Without Withinn · Traditional HR Title Search
                       </div>
                       <ul className="space-y-2 text-sm text-zinc-300">
                         <li className="flex items-center gap-2">
@@ -362,8 +357,8 @@ export function LandingShowcase({
         </div>
       </section>
 
-      {/* ACT 3: Clean Single Launch Action + Quiet Persona Links */}
-      <section className="mt-12 flex flex-col items-center text-center space-y-5">
+      {/* ACT 3: Clean Single Launch Action + Built at HackNova Footer */}
+      <section className="mt-12 flex flex-col items-center text-center space-y-6">
         <div className="inline-flex items-center gap-2 text-xs text-zinc-500">
           <ShieldCheck className="h-4 w-4 text-emerald-600" />
           Zero surveillance · Protected attributes filtered · Human approves every assignment
@@ -371,28 +366,20 @@ export function LandingShowcase({
 
         <Link
           href="/studio"
-          className="inline-flex items-center gap-2.5 rounded-full bg-[#111111] px-8 py-4 text-base font-bold text-white transition hover:bg-blue-600"
+          className="group inline-flex items-center gap-3 rounded-full bg-[#111111] px-9 py-4 text-white transition hover:bg-blue-600"
         >
-          Launch Within Studio
-          <ArrowRight className="h-4 w-4" />
+          <span className="font-mono-tech text-xs uppercase tracking-widest text-zinc-300 group-hover:text-blue-100">
+            Launch
+          </span>
+          <span className="font-serif-editorial text-2xl font-normal italic tracking-wide">
+            Withinn Studio
+          </span>
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
         </Link>
 
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono-tech text-xs text-zinc-500">
-          <Link href="/talent" className="hover:text-[#111111] hover:underline">
-            01. Talent Directory ({employeeCount})
-          </Link>
-          <span>·</span>
-          <Link href="/gaps" className="hover:text-[#111111] hover:underline">
-            02. Skill Gaps &amp; ROI
-          </Link>
-          <span>·</span>
-          <Link href="/my-passport" className="hover:text-[#111111] hover:underline">
-            03. Employee Skill Passport
-          </Link>
-          <span>·</span>
-          <Link href="/metrics" className="hover:text-[#111111] hover:underline">
-            04. Benchmark &amp; Guardrails
-          </Link>
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#e5e3dc] bg-white px-4 py-1.5 font-mono-tech text-[11px] uppercase tracking-widest text-zinc-500">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          Built at HackNova 2026 · Track 2: Human Capital Exchange
         </div>
       </section>
 

@@ -3,7 +3,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 
 export const metadata: Metadata = {
-  title: "Within — Human Capital Exchange · HackNova 2026",
+  title: "Withinn — Human Capital Exchange · HackNova 2026",
   description:
     "Discover hidden skills inside your company before hiring outside. Evidence-backed matching, availability gating, and Train/Move/Hire intelligence.",
 };
