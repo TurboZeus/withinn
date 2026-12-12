@@ -31,14 +31,9 @@ export function Navbar() {
           <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#111111] bg-[#111111] text-white transition group-hover:bg-blue-600 group-hover:border-blue-600">
             <span className="font-mono-tech text-xs font-bold tracking-tighter">W/</span>
           </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-base font-extrabold tracking-tight text-[#111111]">
-              within
-            </span>
-            <span className="hidden font-mono-tech text-[10px] uppercase tracking-wider text-zinc-500 sm:inline">
-              track-02 · nimbus-retail
-            </span>
-          </div>
+          <span className="text-base font-extrabold tracking-tight text-[#111111]">
+            within
+          </span>
         </Link>
 
         <nav className="flex flex-wrap items-center gap-1">
