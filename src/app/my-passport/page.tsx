@@ -1,7 +1,14 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Compass, Sparkles, Lock, ShieldCheck, CheckCircle2 } from "lucide-react";
+import {
+  Compass,
+  Sparkles,
+  Lock,
+  ShieldCheck,
+  CheckCircle2,
+  AlertTriangle,
+} from "lucide-react";
 import { EmployeeProfile, Project } from "@/lib/types";
 import { scoreCandidateForRole } from "@/lib/engine/matcher";
 
@@ -107,6 +114,18 @@ export default function EmployeeExplorePage() {
               </option>
             ))}
           </select>
+        </div>
+      </div>
+
+      {/* Employee-Only / Under Development Notice */}
+      <div className="flex items-start gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-xs text-amber-200 backdrop-blur-xl">
+        <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+        <div>
+          <span className="font-bold text-amber-100">
+            Employee-Side Only (Under Development):
+          </span>{" "}
+          This Explore tab exists strictly on the employee portal—Project Leads and HR do{" "}
+          <strong>not</strong> see or access this view in production. It is included here to preview the employee experience while the dedicated employee app is under development.
         </div>
       </div>
 

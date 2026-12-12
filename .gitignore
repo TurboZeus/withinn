@@ -31,3 +31,6 @@ yarn-dbg.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated demo video
+*.mp4
