@@ -73,7 +73,10 @@ export function LandingShowcase({
         <h1 className="max-w-4xl text-5xl font-extrabold tracking-tight text-[#111111] sm:text-6xl lg:text-[4.5rem] lg:leading-[1.03]">
           The talent you&apos;re hiring for is{" "}
           <span className="font-serif-editorial font-normal italic text-blue-600">
-            already within.
+            already{" "}
+          </span>
+          <span className="font-serif-editorial font-normal italic text-blue-700 underline decoration-blue-400/70 decoration-2 underline-offset-8">
+            withinn.
           </span>
         </h1>
 
