@@ -27,7 +27,7 @@ export async function POST(req: NextRequest) {
   const parsed = parseProjectBrief(
     body.description,
     body.name?.trim() || "New Internal Project",
-    body.company?.trim() || "Nimbus Retail",
+    body.company?.trim() || "Internal Org",
     Number(body.duration_weeks ?? 12)
   );
 

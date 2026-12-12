@@ -24,8 +24,8 @@ export async function POST(req: NextRequest) {
   } else if (body.description?.trim()) {
     targetProject = parseProjectBrief(
       body.description,
-      body.name || "Nimbus Retail Brief",
-      body.company || "Nimbus Retail"
+      body.name || "Custom Project Brief",
+      body.company || "Internal Org"
     );
   }
 

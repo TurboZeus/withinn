@@ -295,7 +295,7 @@ export default function MyPassportPage() {
               Projects Fitting Your Skills
             </h3>
             <p className="text-xs text-slate-500">
-              Roles inside Nimbus Retail where your verified experience applies.
+              Open internal roles where your verified project experience applies.
             </p>
             <div className="space-y-3">
               {matchingOpportunities.map((opp, i) => {

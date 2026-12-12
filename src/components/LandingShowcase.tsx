@@ -5,13 +5,13 @@ import Link from "next/link";
 import {
   ArrowDown,
   ArrowRight,
+  ArrowUpRight,
   CheckCircle2,
   Sparkles,
   UserX,
   FileText,
   ShieldCheck,
 } from "lucide-react";
-import { HiddenTalentGame } from "@/components/HiddenTalentGame";
 
 interface LandingShowcaseProps {
   extractionF1: number;
@@ -32,6 +32,8 @@ export function LandingShowcase({
 }: LandingShowcaseProps) {
   const [mode, setMode] = useState<"within" | "before">("within");
   const [revealed, setRevealed] = useState(false);
+  const [highlightCanvas, setHighlightCanvas] = useState(false);
+  const [showFloatingJump, setShowFloatingJump] = useState(false);
   const stageRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -43,11 +45,26 @@ export function LandingShowcase({
           setRevealed(true);
         }
       },
-      { threshold: 0.16 }
+      { threshold: 0.14 }
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShowFloatingJump(window.scrollY > 220);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  function handleDiscoverExample() {
+    setRevealed(true);
+    setHighlightCanvas(true);
+    stageRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    window.setTimeout(() => setHighlightCanvas(false), 1200);
+  }
 
   return (
     <div className="pb-16">
@@ -55,7 +72,7 @@ export function LandingShowcase({
       <section className="relative flex min-h-[78vh] flex-col items-center justify-center rounded-3xl border border-[#e5e3dc] bg-white bg-hairline-grid px-6 py-16 text-center">
         <div className="inline-flex items-center gap-2 rounded-full border border-[#e5e3dc] bg-[#f7f6f2] px-3.5 py-1 font-mono-tech text-[11px] uppercase tracking-widest text-zinc-700">
           <span className="h-2 w-2 rounded-full bg-emerald-500" />
-          hacknova 2026 · human capital exchange
+          internal skills intelligence
         </div>
 
         <h1 className="mt-8 max-w-4xl text-5xl font-extrabold tracking-tight text-[#111111] sm:text-6xl lg:text-[4.5rem] lg:leading-[1.03]">
@@ -79,36 +96,47 @@ export function LandingShowcase({
             Open Staffing Studio
             <ArrowRight className="h-4 w-4" />
           </Link>
-          <a
-            href="#live-canvas"
-            className="inline-flex items-center gap-2 rounded-full border border-[#e5e3dc] bg-white px-6 py-3.5 text-sm font-semibold text-[#111111] transition hover:border-[#111111]"
+          <button
+            type="button"
+            onClick={handleDiscoverExample}
+            className="group inline-flex items-center gap-2 rounded-full border border-[#e5e3dc] bg-white px-6 py-3.5 text-sm font-semibold text-[#111111] transition-all duration-300 hover:border-[#111111] hover:shadow-sm active:scale-[0.98]"
           >
-            See Live Discovery
-            <ArrowDown className="h-4 w-4 text-zinc-500" />
-          </a>
+            Discover Example
+            <ArrowDown className="h-4 w-4 text-zinc-500 transition-transform duration-300 group-hover:translate-y-0.5 group-hover:text-[#111111]" />
+          </button>
         </div>
 
-        <div className="mt-14 flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-widest text-zinc-400">
-          <span>Scroll to inspect live engine</span>
+        <button
+          type="button"
+          onClick={handleDiscoverExample}
+          className="mt-14 flex items-center gap-2 font-mono-tech text-[11px] uppercase tracking-widest text-zinc-400 transition hover:text-[#111111]"
+        >
+          <span>Scroll to inspect live example</span>
           <ArrowDown className="h-3.5 w-3.5 animate-bounce" />
-        </div>
+        </button>
       </section>
 
-      {/* ACT 2: Single Big Scroll-Revealed Live Graphic Palette */}
+      {/* ACT 2: Single Big Scroll-Revealed Live Graphic Palette (Example Case) */}
       <section
         id="live-canvas"
         ref={stageRef}
         className={`mt-14 transition-all duration-700 ease-out ${
-          revealed ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
+          revealed ? "translate-y-0 opacity-100 scale-100" : "translate-y-10 opacity-0 scale-[0.98]"
         }`}
       >
-        <div className="overflow-hidden rounded-3xl border border-[#111111] bg-[#111111] text-white">
+        <div
+          className={`overflow-hidden rounded-3xl border bg-[#111111] text-white transition-all duration-500 ${
+            highlightCanvas
+              ? "border-blue-500 ring-4 ring-blue-500/20"
+              : "border-[#111111]"
+          }`}
+        >
           {/* Palette Top Bar */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 px-6 py-4 sm:px-8">
             <div className="flex items-center gap-3">
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
               <span className="font-mono-tech text-xs text-zinc-300">
-                nimbus-retail · demand forecasting dashboard ({employeeCount} employees scanned)
+                example · nimbus retail ({employeeCount} synthetic profiles)
               </span>
             </div>
 
@@ -116,7 +144,7 @@ export function LandingShowcase({
             <div className="inline-flex rounded-full border border-zinc-700 bg-zinc-900 p-1 font-mono-tech text-xs">
               <button
                 onClick={() => setMode("before")}
-                className={`rounded-full px-3.5 py-1 transition ${
+                className={`rounded-full px-3.5 py-1 transition-all duration-300 ${
                   mode === "before"
                     ? "bg-rose-500 text-white font-semibold"
                     : "text-zinc-400 hover:text-white"
@@ -126,7 +154,7 @@ export function LandingShowcase({
               </button>
               <button
                 onClick={() => setMode("within")}
-                className={`rounded-full px-3.5 py-1 transition ${
+                className={`rounded-full px-3.5 py-1 transition-all duration-300 ${
                   mode === "within"
                     ? "bg-emerald-500 text-[#111111] font-semibold"
                     : "text-zinc-400 hover:text-white"
@@ -143,7 +171,7 @@ export function LandingShowcase({
               {/* Left Column: Plain-Language Intake */}
               <div className="rounded-2xl border border-zinc-800 bg-zinc-900/70 p-5 lg:col-span-4 space-y-4">
                 <div className="font-mono-tech text-[11px] uppercase tracking-wider text-zinc-400">
-                  01 · plain-language brief
+                  example brief · plain language
                 </div>
                 <p className="text-sm leading-relaxed text-zinc-200">
                   &ldquo;Build a dashboard that forecasts weekly demand per store.
@@ -170,7 +198,7 @@ export function LandingShowcase({
               <div className="hidden lg:flex lg:col-span-1 flex-col items-center justify-center">
                 <svg
                   viewBox="0 0 60 180"
-                  className="h-44 w-full"
+                  className="h-44 w-full transition-opacity duration-500"
                   fill="none"
                   aria-hidden="true"
                 >
@@ -179,28 +207,30 @@ export function LandingShowcase({
                     stroke={mode === "within" ? "#34d399" : "#f43f5e"}
                     strokeWidth="2"
                     strokeDasharray="4 4"
+                    className="transition-colors duration-500"
                   />
                   <path
                     d="M4 90 L 56 90"
                     stroke={mode === "within" ? "#a78bfa" : "#52525b"}
                     strokeWidth="2"
                     strokeDasharray="4 4"
+                    className="transition-colors duration-500"
                   />
                   <path
                     d="M4 90 C 28 90, 28 150, 56 150"
                     stroke={mode === "within" ? "#fbbf24" : "#f43f5e"}
                     strokeWidth="2"
                     strokeDasharray="4 4"
+                    className="transition-colors duration-500"
                   />
                 </svg>
               </div>
 
               {/* Right Column: Live Discovery Nodes */}
-              <div className="lg:col-span-7 space-y-3">
+              <div key={mode} className="animate-fade-slide-up lg:col-span-7 space-y-3">
                 {mode === "within" ? (
                   <>
-                    {/* Node 1: Hidden Talent e001 */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-violet-500/40 bg-violet-500/10 p-4 transition">
+                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-violet-500/40 bg-violet-500/10 p-4">
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="font-bold text-white">Employee A</span>
@@ -222,8 +252,7 @@ export function LandingShowcase({
                       </div>
                     </div>
 
-                    {/* Node 2: Hidden Talent e003 + Skipped e005 */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4 transition">
+                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4">
                       <div className="space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="font-bold text-white">Employee C</span>
@@ -244,8 +273,7 @@ export function LandingShowcase({
                       </div>
                     </div>
 
-                    {/* Node 3: Move / Reallocate e002 */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 transition">
+                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
                           <span className="font-bold text-white">Employee B</span>
@@ -263,7 +291,6 @@ export function LandingShowcase({
                     </div>
                   </>
                 ) : (
-                  /* Before Within State */
                   <div className="space-y-3">
                     <div className="rounded-2xl border border-rose-500/40 bg-rose-500/10 p-5 space-y-2">
                       <div className="font-mono-tech text-xs font-bold uppercase text-rose-300">
@@ -324,7 +351,7 @@ export function LandingShowcase({
               </div>
               <div>
                 <div className="text-[11px] uppercase text-zinc-500">
-                  Nimbus Est. Saved
+                  Example Est. Saved
                 </div>
                 <div className="text-2xl font-bold text-emerald-400">
                   ₹{estimatedSavingsLakhs}L
@@ -346,7 +373,7 @@ export function LandingShowcase({
           href="/studio"
           className="inline-flex items-center gap-2.5 rounded-full bg-[#111111] px-8 py-4 text-base font-bold text-white transition hover:bg-blue-600"
         >
-          Launch Live Nimbus Demo
+          Launch Within Studio
           <ArrowRight className="h-4 w-4" />
         </Link>
 
@@ -369,7 +396,23 @@ export function LandingShowcase({
         </div>
       </section>
 
-      <HiddenTalentGame />
+      {/* Little Hovering Site Pop-up: Jump to Main Studio */}
+      <div
+        className={`fixed bottom-5 right-5 z-40 transition-all duration-300 ${
+          showFloatingJump
+            ? "translate-y-0 opacity-100"
+            : "pointer-events-none translate-y-3 opacity-0"
+        }`}
+      >
+        <Link
+          href="/studio"
+          className="group inline-flex items-center gap-2 rounded-full border border-[#111111] bg-[#111111] px-4 py-2.5 text-xs font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-blue-600 hover:border-blue-600"
+        >
+          <span className="h-2 w-2 rounded-full bg-emerald-400" />
+          <span>Jump to Main</span>
+          <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        </Link>
+      </div>
     </div>
   );
 }

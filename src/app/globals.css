@@ -9,6 +9,10 @@
   --muted: #52525b;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -28,4 +32,19 @@ body {
   background-image: linear-gradient(to right, rgba(17, 17, 17, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(17, 17, 17, 0.04) 1px, transparent 1px);
   background-size: 40px 40px;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }

@@ -38,7 +38,7 @@ export default function SkillGapsPage() {
           <div>
             <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
               <IndianRupee className="h-4 w-4 text-emerald-600" />
-              Hire-vs-Train-vs-Move Savings Simulator (Nimbus Retail)
+              Hire-vs-Train-vs-Move Savings Simulator
             </h2>
             <p className="text-xs text-slate-500">
               Adjust planned external contractor roles avoided by internal talent discovery.

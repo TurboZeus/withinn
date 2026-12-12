@@ -83,7 +83,7 @@ export default function StaffingStudioPage() {
         employeeId: candidate.employeeId,
         employeeName: candidate.name,
         decision,
-        approvedBy: "Project Lead (Nimbus Retail)",
+        approvedBy: "Project Lead",
       }),
     });
     const data = await res.json();
@@ -102,7 +102,7 @@ export default function StaffingStudioPage() {
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full border border-[#e5e3dc] bg-[#f7f6f2] px-3 py-1 font-mono-tech text-[11px] font-semibold text-zinc-700">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              nimbus retail · 60-person company · staffing studio
+              skills intelligence · staffing studio
             </div>
             <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-[#111111]">
               Project Staffing &amp; Hidden Talent Studio
@@ -128,7 +128,7 @@ export default function StaffingStudioPage() {
               }}
               className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100"
             >
-              1-Click: Nimbus Forecasting (p001)
+              Example: Demand Forecasting (p001)
             </button>
             <button
               onClick={() => {
@@ -143,7 +143,7 @@ export default function StaffingStudioPage() {
               }}
               className="rounded-lg border border-[#e5e3dc] bg-[#f7f6f2] px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-200/70"
             >
-              Load: Loyalty Relaunch (p002)
+              Example: Loyalty Relaunch (p002)
             </button>
             {projects.length > 2 && (
               <select

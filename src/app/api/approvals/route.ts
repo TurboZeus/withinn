@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
     employeeId: body.employeeId,
     employeeName: body.employeeName,
     decision: body.decision,
-    approvedBy: body.approvedBy || "Project Lead (Nimbus Retail)",
+    approvedBy: body.approvedBy || "Project Lead",
     note: body.note,
     timestamp: new Date().toISOString(),
   };
