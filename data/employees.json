@@ -117,5 +117,332 @@
       "Wrote the onboarding handbook."
     ],
     "certifications": ["Certified Scrum Master"]
+  },
+  {
+    "id": "e009",
+    "name": "Employee I",
+    "title": "Procurement Coordinator",
+    "department": "Procurement",
+    "location": "Indore",
+    "years_at_company": 4,
+    "availability_percent": 45,
+    "self_reported_skills": ["Supplier management", "Excel"],
+    "project_history": [
+      "Built a supplier scorecard in Power BI to compare lead times, fill rates, and vendor performance.",
+      "Coordinated seasonal replenishment reviews with store and logistics teams."
+    ],
+    "certifications": []
+  },
+  {
+    "id": "e010",
+    "name": "Employee J",
+    "title": "Order Support Specialist",
+    "department": "Customer Operations",
+    "location": "Bhopal",
+    "years_at_company": 3,
+    "availability_percent": 55,
+    "self_reported_skills": ["Customer service"],
+    "project_history": [
+      "Built REST APIs in Node.js and PostgreSQL to synchronize omnichannel order status with point-of-sale systems.",
+      "Documented order exception handling for the service desk."
+    ],
+    "certifications": []
+  },
+  {
+    "id": "e011",
+    "name": "Employee K",
+    "title": "Store Supervisor",
+    "department": "Operations",
+    "location": "Jabalpur",
+    "years_at_company": 5,
+    "availability_percent": 35,
+    "self_reported_skills": ["Store operations"],
+    "project_history": [
+      "Produced Power BI dashboards using SQL for weekly sell-through and stockout reporting.",
+      "Trained new supervisors on cycle counts and replenishment handoffs."
+    ],
+    "certifications": []
+  },
+  {
+    "id": "e012",
+    "name": "Employee L",
+    "title": "Merchandising Associate",
+    "department": "Merchandising",
+    "location": "Bhopal",
+    "years_at_company": 2,
+    "availability_percent": 40,
+    "self_reported_skills": ["Shopify", "Salesforce Marketing Cloud", "Email marketing"],
+    "project_history": [
+      "Coordinated seasonal product launches and maintained weekly catalogue quality checks."
+    ],
+    "certifications": []
+  },
+  {
+    "id": "e013",
+    "name": "Employee M",
+    "title": "Customer Care Specialist",
+    "department": "Support",
+    "location": "Indore",
+    "years_at_company": 3,
+    "availability_percent": 50,
+    "self_reported_skills": ["Customer service", "Zendesk"],
+    "project_history": [
+      "Analyzed customer return behavior with SQL and Looker dashboards, then tracked repeat-contact reduction.",
+      "Segmented customers by return reason to improve the returns knowledge base."
+    ],
+    "certifications": []
+  },
+  {
+    "id": "e014",
+    "name": "Employee N",
+    "title": "Warehouse Coordinator",
+    "department": "Supply Chain",
+    "location": "Jabalpur",
+    "years_at_company": 6,
+    "availability_percent": 30,
+    "self_reported_skills": ["Inventory planning", "Warehouse operations"],
+    "project_history": [
+      "Rebalanced pick-face locations and replenishment thresholds across the distribution centre using regional demand planning to reduce stockouts.",
+      "Used SQL reports to reconcile weekly cycle-count variances."
+    ],
+    "certifications": []
+  },
+  {
+    "id": "e015",
+    "name": "Employee O",
+    "title": "Payroll Analyst",
+    "department": "Finance",
+    "location": "Bhopal",
+    "years_at_company": 4,
+    "availability_percent": 35,
+    "self_reported_skills": ["Excel", "Financial modelling"],
+    "project_history": [
+      "Built a Python model using Prophet to forecast seasonal retail demand and back-tested forecast error.",
+      "Automated monthly payroll variance checks with pandas."
+    ],
+    "certifications": []
+  },
+  {
+    "id": "e016",
+    "name": "Employee P",
+    "title": "Quality Assurance Analyst",
+    "department": "Engineering",
+    "location": "Indore",
+    "years_at_company": 2,
+    "availability_percent": 40,
+    "self_reported_skills": ["Test automation", "TypeScript"],
+    "project_history": [
+      "Automated checkout regression tests in Playwright and Cypress and validated REST API contracts.",
+      "Maintained release checklists for the customer web app."
+    ],
+    "certifications": []
+  },
+  {
+    "id": "e017",
+    "name": "Employee Q",
+    "title": "Network Administrator",
+    "department": "Technology Operations",
+    "location": "Bhopal",
+    "years_at_company": 5,
+    "availability_percent": 25,
+    "self_reported_skills": ["Cloud platforms", "Incident response"],
+    "project_history": [
+      "Migrated store network monitoring to Azure and documented incident response runbooks.",
+      "Automated device inventory checks for regional store openings."
+    ],
+    "certifications": []
+  },
+  {
+    "id": "e018",
+    "name": "Employee R",
+    "title": "Mobile App Developer",
+    "department": "Engineering",
+    "location": "Indore",
+    "years_at_company": 3,
+    "availability_percent": 45,
+    "self_reported_skills": ["Flutter", "Mobile development"],
+    "project_history": [
+      "Built a Flutter app for store associates and integrated REST endpoints with an offline inventory cache.",
+      "Added barcode scanning to the stock lookup workflow."
+    ],
+    "certifications": []
+  },
+  {
+    "id": "e019",
+    "name": "Employee S",
+    "title": "Category Planner",
+    "department": "Merchandising",
+    "location": "Bhopal",
+    "years_at_company": 4,
+    "availability_percent": 35,
+    "self_reported_skills": ["Assortment planning", "Pricing strategy"],
+    "project_history": [
+      "Optimized seasonal assortment and markdown pricing using sell-through rates and supplier scorecards.",
+      "Presented category performance reviews for regional buying teams."
+    ],
+    "certifications": []
+  },
+  {
+    "id": "e020",
+    "name": "Employee T",
+    "title": "Research Associate",
+    "department": "Customer Experience",
+    "location": "Indore",
+    "years_at_company": 2,
+    "availability_percent": 40,
+    "self_reported_skills": ["User research", "Figma"],
+    "project_history": [
+      "Conducted customer interviews and Figma prototype tests for a redesigned checkout journey.",
+      "Summarized usability findings for product and store teams."
+    ],
+    "certifications": []
+  },
+  {
+    "id": "e021",
+    "name": "Employee U",
+    "title": "Buyer",
+    "department": "Procurement",
+    "location": "Bhopal",
+    "years_at_company": 7,
+    "availability_percent": 20,
+    "self_reported_skills": ["Supplier management", "Negotiation"],
+    "project_history": [
+      "Negotiated supplier lead times and published Power BI dashboards for vendor performance scorecards.",
+      "Coordinated purchase-order exceptions with finance and distribution teams."
+    ],
+    "certifications": []
+  },
+  {
+    "id": "e022",
+    "name": "Employee V",
+    "title": "Data Engineer",
+    "department": "Engineering",
+    "location": "Indore",
+    "years_at_company": 4,
+    "availability_percent": 15,
+    "self_reported_skills": ["SQL", "Airflow", "Python"],
+    "project_history": [
+      "Built dbt transformations and Airflow pipelines from store transactions into the analytics warehouse.",
+      "Added data quality checks for daily inventory feeds."
+    ],
+    "certifications": []
+  },
+  {
+    "id": "e023",
+    "name": "Employee W",
+    "title": "Store Manager",
+    "department": "Operations",
+    "location": "Jabalpur",
+    "years_at_company": 9,
+    "availability_percent": 0,
+    "self_reported_skills": ["Retail operations", "Inventory planning"],
+    "project_history": [
+      "Led store opening readiness and seasonal stock planning for a multi-location district.",
+      "Improved replenishment handoffs between stores and the distribution centre."
+    ],
+    "certifications": []
+  },
+  {
+    "id": "e024",
+    "name": "Employee X",
+    "title": "CRM Coordinator",
+    "department": "Marketing",
+    "location": "Bhopal",
+    "years_at_company": 3,
+    "availability_percent": 45,
+    "self_reported_skills": ["Marketing automation", "Customer segmentation"],
+    "project_history": [
+      "Launched automated loyalty email journeys in Braze and segmented members by purchase recency.",
+      "Used SQL customer analytics to test campaign variants with A/B testing and report repeat-purchase results."
+    ],
+    "certifications": []
+  },
+  {
+    "id": "e025",
+    "name": "Employee Y",
+    "title": "Financial Planning Associate",
+    "department": "Finance",
+    "location": "Bhopal",
+    "years_at_company": 3,
+    "availability_percent": 30,
+    "self_reported_skills": ["Financial modelling", "Excel"],
+    "project_history": [
+      "Built rolling margin forecasts and scenario models in Excel for quarterly planning.",
+      "Reconciled budget variances with department owners."
+    ],
+    "certifications": []
+  },
+  {
+    "id": "e026",
+    "name": "Employee Z",
+    "title": "Returns Clerk",
+    "department": "Customer Operations",
+    "location": "Indore",
+    "years_at_company": 2,
+    "availability_percent": 40,
+    "self_reported_skills": ["Customer service"],
+    "project_history": [
+      "Redesigned the returns page in React and added order-status labels for store support teams.",
+      "Collected feedback from associates during the returns pilot."
+    ],
+    "certifications": []
+  },
+  {
+    "id": "e027",
+    "name": "Employee AA",
+    "title": "Logistics Planner",
+    "department": "Supply Chain",
+    "location": "Jabalpur",
+    "years_at_company": 4,
+    "availability_percent": 55,
+    "self_reported_skills": ["Python", "SQL", "Logistics analytics"],
+    "project_history": [
+      "Analyzed delivery routes with Python and BigQuery SQL to improve on-time fulfillment reporting.",
+      "Planned seasonal demand and replenishment capacity between regional distribution points."
+    ],
+    "certifications": []
+  },
+  {
+    "id": "e028",
+    "name": "Employee AB",
+    "title": "Operations Analyst",
+    "department": "Operations",
+    "location": "Indore",
+    "years_at_company": 3,
+    "availability_percent": 35,
+    "self_reported_skills": ["A/B testing", "Data visualisation"],
+    "project_history": [
+      "Designed an A/B test for checkout queue changes and reported results in Power BI.",
+      "Tracked store wait times and customer feedback during the pilot."
+    ],
+    "certifications": []
+  },
+  {
+    "id": "e029",
+    "name": "Employee AC",
+    "title": "Retail Associate",
+    "department": "Store Operations",
+    "location": "Bhopal",
+    "years_at_company": 2,
+    "availability_percent": 0,
+    "self_reported_skills": ["Power BI"],
+    "project_history": [
+      "Built a Power BI sales dashboard for the store team and documented weekly sell-through exceptions."
+    ],
+    "certifications": []
+  },
+  {
+    "id": "e030",
+    "name": "Employee AD",
+    "title": "Inventory Clerk",
+    "department": "Supply Chain",
+    "location": "Jabalpur",
+    "years_at_company": 1,
+    "availability_percent": 25,
+    "self_reported_skills": ["Power Query", "Shopify"],
+    "project_history": [
+      "Maintained cycle-count records and replenishment exception logs for the regional warehouse."
+    ],
+    "certifications": []
   }
 ]

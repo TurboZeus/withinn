@@ -23,5 +23,40 @@
       { "role": "Campaign analyst", "skills": ["A/B testing", "SQL"], "level": "intermediate", "allocation_percent": 40 },
       { "role": "UX designer", "skills": ["Figma", "User research"], "level": "intermediate", "allocation_percent": 40 }
     ]
+  },
+  {
+    "id": "p003",
+    "name": "Omnichannel returns and order visibility",
+    "company": "Nimbus Retail",
+    "description": "Unify online and store return status across the order platform and point-of-sale systems, with a clear associate-facing experience.",
+    "duration_weeks": 10,
+    "roles": [
+      { "role": "Order integration specialist", "skills": ["API development", "SQL", "Point-of-sale systems"], "level": "intermediate", "allocation_percent": 40 },
+      { "role": "Returns experience designer", "skills": ["Figma", "User research", "React"], "level": "intermediate", "allocation_percent": 30 },
+      { "role": "Returns operations lead", "skills": ["Retail operations", "Stakeholder management"], "level": "intermediate", "allocation_percent": 20 }
+    ]
+  },
+  {
+    "id": "p004",
+    "name": "Regional replenishment and waste reduction",
+    "company": "Nimbus Retail",
+    "description": "Improve regional demand planning and store replenishment using inventory signals, supplier performance, and timely analytics.",
+    "duration_weeks": 12,
+    "roles": [
+      { "role": "Demand planning analyst", "skills": ["Demand planning", "Inventory planning", "SQL"], "level": "intermediate", "allocation_percent": 40 },
+      { "role": "Supplier performance analyst", "skills": ["Supplier management", "Data visualisation"], "level": "intermediate", "allocation_percent": 30 },
+      { "role": "Supply chain analyst", "skills": ["Logistics analytics", "Python", "Data visualisation"], "level": "intermediate", "allocation_percent": 30 }
+    ]
+  },
+  {
+    "id": "p005",
+    "name": "Loyalty personalization pilot",
+    "company": "Nimbus Retail",
+    "description": "Use customer segmentation, campaign automation, and controlled experiments to improve loyalty engagement and repeat purchases.",
+    "duration_weeks": 8,
+    "roles": [
+      { "role": "Customer insights analyst", "skills": ["Customer segmentation", "Customer analytics", "SQL"], "level": "intermediate", "allocation_percent": 35 },
+      { "role": "Lifecycle campaign lead", "skills": ["Marketing automation", "Campaign management", "A/B testing"], "level": "intermediate", "allocation_percent": 35 }
+    ]
   }
 ]
