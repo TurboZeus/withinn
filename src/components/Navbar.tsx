@@ -27,8 +27,18 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-30 border-b border-[#e5e3dc] bg-[#f7f6f2]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-        <Link href="/" className="group flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#111111] bg-[#111111] text-white transition group-hover:bg-blue-600 group-hover:border-blue-600">
+        <Link
+          href="/"
+          onClick={(e) => {
+            if (pathname === "/") {
+              e.preventDefault();
+              window.dispatchEvent(new CustomEvent("within:easter-egg"));
+            }
+          }}
+          title={pathname === "/" ? "Click for a hidden talent mini-game" : "Within Home"}
+          className="group flex items-center gap-2.5"
+        >
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#111111] bg-[#111111] text-white transition group-hover:scale-105 group-hover:bg-blue-600 group-hover:border-blue-600">
             <span className="font-mono-tech text-xs font-bold tracking-tighter">W/</span>
           </div>
           <span className="text-base font-extrabold tracking-tight text-[#111111]">

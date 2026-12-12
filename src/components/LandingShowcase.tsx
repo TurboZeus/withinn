@@ -11,6 +11,7 @@ import {
   FileText,
   ShieldCheck,
 } from "lucide-react";
+import { HiddenTalentGame } from "@/components/HiddenTalentGame";
 
 interface LandingShowcaseProps {
   extractionF1: number;
@@ -367,6 +368,8 @@ export function LandingShowcase({
           </Link>
         </div>
       </section>
+
+      <HiddenTalentGame />
     </div>
   );
 }
