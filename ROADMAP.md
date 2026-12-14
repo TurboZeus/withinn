@@ -3,7 +3,7 @@
 
 > **Goal:** Build a live, evidence-backed **Skills Intelligence & Internal Talent Mobility** platform for **Nimbus Retail** (and any mid-size org) that uncovers hidden internal talent, respects availability and fairness constraints, quantifies **Train vs. Move vs. Hire**, and scores 10/10 across every HackNova 2026 judging criterion.
 >
-> **How to use this document:** Both **GitHub Copilot** and **Antigravity** share this spec as the single source of truth for architecture, data contracts, scoring logic, UI flows, and task ownership.
+> **How to use this document:** Shared engineering specification for architecture, data contracts, scoring logic, UI flows, and module ownership across the team.
 
 ---
 
@@ -124,7 +124,7 @@ Our engine **must** automatically discover all planted cases without hardcoding 
 
 ---
 
-## 5. Phased Build Roadmap & Copilot Collaboration Split
+## 5. Phased Build Roadmap
 
 ### Phase 1 — Foundation, Data & Core Engine (Hours 1–3)
 - **Scaffold & Repo Layout:**
@@ -163,17 +163,17 @@ Build 5 crisp, interactive pages/tabs in one cohesive web app:
 
 ---
 
-## 6. Division of Labor: Antigravity + GitHub Copilot
+## 6. Module Ownership & Parallel Workstreams
 
 To avoid merge conflicts and move twice as fast, split work cleanly along module boundaries:
 
-| Owner | Owned Modules / Files | Responsibilities |
+| Workstream | Owned Modules / Files | Responsibilities |
 |---|---|---|
-| **GitHub Copilot** *(or parallel branch)* | `data/` + `src/lib/engine/taxonomy.ts` + `src/lib/eval/` | 1. Expand synthetic dataset (`employees.json` to 30 employees, `projects.json` to 5 projects).<br>2. Build rich skill alias dictionary & adjacency graph (`taxonomy.ts`).<br>3. Author `20` hand-labeled CVs & `10` human-ranked benchmark projects + `npm run eval` script. |
-| **Antigravity** | `src/lib/engine/` (`extractor`, `matcher`, `advisor`, `guardrails`) + `src/app/` UI + `README.md` | 1. Scaffold Next.js App Router + TypeScript + Tailwind.<br>2. Implement evidence-weighted matching, team optimizer, Train/Move/Hire engine, and protected-attribute guardrails.<br>3. Build all 5 persona views, API routes, unit tests, and final `SUBMISSION_TEMPLATE.md` README. |
+| **Data, Taxonomy & Evaluation** | `data/` + `src/lib/engine/taxonomy.ts` + `src/lib/eval/` | 1. Expand synthetic dataset (`employees.json` to 30 employees, `projects.json` to 5 projects).<br>2. Build rich skill alias dictionary & adjacency graph (`taxonomy.ts`).<br>3. Author `20` hand-labeled CVs & `10` human-ranked benchmark projects + `npm run eval` script. |
+| **Core Engine, UI & Docs** | `src/lib/engine/` (`extractor`, `matcher`, `advisor`, `guardrails`) + `src/app/` UI + `README.md` | 1. Scaffold Next.js App Router + TypeScript + Tailwind.<br>2. Implement evidence-weighted matching, team optimizer, Train/Move/Hire engine, and protected-attribute guardrails.<br>3. Build all persona views, API routes, unit tests, and final `SUBMISSION_TEMPLATE.md` README. |
 
 ### Shared TypeScript Contract (Do Not Break)
-Both sides code against `src/lib/types.ts`:
+All contributors code against `src/lib/types.ts`:
 - `Employee`: `id`, `name`, `title`, `department`, `location`, `years_at_company`, `availability_percent`, `self_reported_skills`, `project_history`, `certifications`, `extracted_skills?: SkillEvidence[]`
 - `Project`: `id`, `name`, `company`, `description`, `duration_weeks`, `roles: ProjectRole[]`
 - `MatchResult`: `employeeId`, `roleName`, `totalScore`, `skillScore`, `evidenceScore`, `availabilityFit`, `isHiddenTalent`, `matchedSkills`, `missingSkills`, `adjacentMatches`, `recommendation: "staff_now" | "move_reallocate" | "train_upskill" | "unavailable"`
@@ -182,4 +182,4 @@ Both sides code against `src/lib/types.ts`:
 
 ## 7. Next Immediate Action
 1. Confirm folder structure: build directly in repo root + `teams/redteam/` export (or inside `teams/redteam/` from day one).
-2. Scaffold Next.js app (`src/lib/types.ts` first) so Copilot and Antigravity can build in parallel against the exact same interfaces.
+2. Scaffold Next.js app (`src/lib/types.ts` first) so workstreams can build in parallel against the exact same interfaces.
